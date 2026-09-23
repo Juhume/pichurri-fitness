@@ -1,0 +1,2686 @@
+<meta charset="utf-8">
+<title>__TITULO__</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ee">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a">
+<meta name="apple-mobile-web-app-title" content="__TITULO_CORTO__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* ============ Fuentes (embebidas, subsets latinos) ============ */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__F_B400__) format('woff2');}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,__F_B600__) format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,__F_BC600__) format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(data:font/woff2;base64,__F_BC800__) format('woff2');}
+
+/* ============ Tokens ============ */
+:root{
+  color-scheme:light;
+  --ground:#f2f2ee; --card:#fcfcfa; --card2:#f6f6f2; --hairline:#e3e2db; --hairline2:#d8d7cf;
+  --ink:#15171b; --ink2:#555b64; --muted:#6d737c; --accent:#2a78d6; --accent-ink:#1c5cab;
+  --upper:#2a78d6; --lower:#e87ba4; --run:#008300; --otro:#eda100;
+  --s-blue:#2a78d6; --s-green:#008300; --s-magenta:#e87ba4; --s-yellow:#eda100; --s-aqua:#1baf7a; --s-orange:#eb6834;
+  --good:#0ca30c; --good-text:#006300; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --grid:#e1e0d9; --axis:#c3c2b7;
+  --shadow:0 1px 2px rgba(21,23,27,.05),0 8px 24px -12px rgba(21,23,27,.12);
+  --plate-red:#c93b3b; --plate-blue:#2a5fb8; --plate-yellow:#d9a013; --plate-green:#2e8b57;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --ground:#14161a; --card:#1b1e24; --card2:#191c21; --hairline:#2b2f37; --hairline2:#353a44;
+    --ink:#eef0f2; --ink2:#a6adb6; --muted:#8a919c; --accent:#3987e5; --accent-ink:#6da7ec;
+    --upper:#3987e5; --lower:#d55181; --run:#00a300; --otro:#c98500;
+    --s-blue:#3987e5; --s-green:#00a300; --s-magenta:#d55181; --s-yellow:#c98500; --s-aqua:#199e70; --s-orange:#d95926;
+    --good:#0ca30c; --good-text:#0ca30c;
+    --grid:#262a31; --axis:#383e48;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#14161a; --card:#1b1e24; --card2:#191c21; --hairline:#2b2f37; --hairline2:#353a44;
+  --ink:#eef0f2; --ink2:#a6adb6; --muted:#8a919c; --accent:#3987e5; --accent-ink:#6da7ec;
+  --upper:#3987e5; --lower:#d55181; --run:#00a300; --otro:#c98500;
+  --s-blue:#3987e5; --s-green:#00a300; --s-magenta:#d55181; --s-yellow:#c98500; --s-aqua:#199e70; --s-orange:#d95926;
+  --good:#0ca30c; --good-text:#0ca30c;
+  --grid:#262a31; --axis:#383e48;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.55);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --ground:#f2f2ee; --card:#fcfcfa; --card2:#f6f6f2; --hairline:#e3e2db; --hairline2:#d8d7cf;
+  --ink:#15171b; --ink2:#555b64; --muted:#6d737c; --accent:#2a78d6; --accent-ink:#1c5cab;
+  --upper:#2a78d6; --lower:#e87ba4; --run:#008300; --otro:#eda100;
+  --s-blue:#2a78d6; --s-green:#008300; --s-magenta:#e87ba4; --s-yellow:#eda100; --s-aqua:#1baf7a; --s-orange:#eb6834;
+  --good:#0ca30c; --good-text:#006300;
+  --grid:#e1e0d9; --axis:#c3c2b7;
+  --shadow:0 1px 2px rgba(21,23,27,.05),0 8px 24px -12px rgba(21,23,27,.12);
+}
+
+/* ============ Base ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font:400 15.5px/1.55 'Barlow', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:2px}
+.wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+p{margin:8px 0}
+code{font-size:.92em}
+
+/* ============ Escala tipográfica (5 niveles) ============ */
+.eyebrow{font:600 12px/1.2 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.h-display{font:800 clamp(30px,5vw,44px)/1.02 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.01em; margin:0; text-wrap:balance}
+h2{font:800 24px/1.05 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.02em; margin:0}
+h3{font:600 16.5px/1.3 'Barlow', sans-serif; margin:0}
+.lead{color:var(--ink2); max-width:65ch; margin:6px 0 0; font-size:14.5px}
+.bignum{font:600 34px/1.1 'Barlow', sans-serif}
+.fact{font-size:13px; color:var(--muted)}
+
+/* ============ Barra superior + pestañas ============ */
+.topbar{position:sticky; top:env(safe-area-inset-top, 0px); z-index:50; background:var(--ground); border-bottom:1px solid var(--hairline)}
+.topbar-inner{display:flex; align-items:center; gap:18px; padding:10px 20px; max-width:1080px; margin:0 auto}
+.brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap; margin-right:auto}
+.brand-title{font:800 20px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.03em}
+.tabs{display:flex; gap:2px}
+.tab{
+  display:flex; align-items:center; gap:7px; padding:9px 13px; border-radius:8px; cursor:pointer;
+  font:600 14px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--ink2); background:none; border:0;
+}
+.tab svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tab:hover{color:var(--ink); background:var(--card2)}
+.tab.active{color:var(--accent-ink); background:var(--card2)}
+/* móvil: barra inferior */
+.tabbar{display:none}
+@media (max-width:760px){
+  .range-toggle button{min-height:38px; padding:8px 14px}
+  .segmented button{min-height:38px; padding:9px 15px}
+  /* Los overrides del calendario en móvil NO van aquí: las reglas base de .cal-* se declaran
+     más abajo y, con la misma especificidad, ganaban por orden. Están al final de esa sección. */
+  .tabs{display:none}
+  .tabbar{
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60;
+    background:var(--card); border-top:1px solid var(--hairline);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar .tab{flex:1; flex-direction:column; gap:3px; padding:6px 2px; font-size:11px; letter-spacing:.08em; border-radius:8px}
+  .tabbar .tab svg{width:20px; height:20px}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+
+/* ============ Vistas ============ */
+.view{display:none; padding:26px 0 40px}
+.view.active{display:block}
+.view-head{margin-bottom:18px}
+.view-head .lead{margin-top:4px}
+.sec{margin-top:34px}
+.sec-head{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+.sec-plate{
+  flex:none; width:34px; height:34px; border-radius:50%;
+  border:2.5px solid var(--hairline2); background:var(--card); position:relative;
+  display:grid; place-items:center; box-shadow:var(--shadow);
+}
+.sec-plate::after{content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:var(--ground); box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.sec-plate svg{width:16px; height:16px; stroke:var(--ink2); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transform:translateY(-6px)}
+.sec-bar{flex:1; height:2px; background:var(--hairline); border-radius:1px}
+
+/* ============ Cards ============ */
+.card{background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:16px 16px 13px; box-shadow:var(--shadow)}
+.card-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+.card-head .spacer{margin-left:auto}
+.card-note{font-size:13px; color:var(--muted)}
+.enlace-3d{display:inline-flex; align-items:center; gap:7px; padding:4px 11px 4px 6px; border-radius:999px; border:1px solid var(--hairline2);
+  background:var(--card2); color:var(--ink); text-decoration:none; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:15px; line-height:1}
+.enlace-3d svg{width:20px; height:25px; color:var(--s-orange)}
+.enlace-3d:active{transform:scale(.97)}
+.grid{display:grid; gap:14px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+/* ============ Píldoras: SOLO estado ============ */
+.pill{
+  display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px;
+  font:600 12.5px/1.4 'Barlow', sans-serif; border:1px solid var(--hairline2); color:var(--ink2); background:var(--card2);
+  white-space:nowrap;
+}
+.pill .dot{width:8px; height:8px; border-radius:50%; flex:none}
+.pill.ok{border-color:color-mix(in srgb, var(--good) 40%, transparent)} .pill.ok .dot{background:var(--good)}
+.pill.warn{border-color:color-mix(in srgb, var(--warn) 55%, transparent)} .pill.warn .dot{background:var(--warn)}
+.pill.crit{border-color:color-mix(in srgb, var(--crit) 45%, transparent)} .pill.crit .dot{background:var(--crit)}
+.pill.info .dot{background:var(--accent)}
+
+/* ============ HOY ============ */
+.stale{margin:0 0 14px; padding:9px 14px; border-radius:10px; border:1px solid color-mix(in srgb, var(--warn) 55%, transparent); background:color-mix(in srgb, var(--warn) 10%, var(--card)); font-size:13.5px; color:var(--ink2)}
+
+/* Cabecera: la sesión del día es el titular; el gate es la condición que la modula.
+   El estado (luz + nivel) va SIEMPRE en la línea del titular, para que en el móvil
+   —donde las dos columnas se apilan— no quede por debajo de la sesión. */
+.hoy-hero{
+  display:grid; grid-template-columns:1.4fr .9fr; background:var(--card);
+  border:1px solid var(--hairline); border-radius:12px; box-shadow:var(--shadow); overflow:hidden;
+}
+.hoy-main{padding:18px 20px 20px; min-width:0}
+.hoy-eyebrow{font:600 12px/1.2 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.hoy-kicker{font:600 13px/1.2 'Barlow', sans-serif; color:var(--ink2); margin-top:10px}
+.hoy-linea{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:1px}
+.hoy-sesion{font:800 clamp(32px,6.2vw,52px)/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.01em; text-wrap:balance}
+.hoy-sesion.descanso{color:var(--ink2)}
+.hoy-badge{
+  display:inline-flex; align-items:center; gap:7px; flex:none; padding:4px 11px 4px 9px; border-radius:999px;
+  background:var(--card2); border:1px solid var(--hairline2);
+  font:600 13px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.08em;
+}
+.hoy-badge .luz{width:11px; height:11px; border-radius:50%; flex:none; box-shadow:0 0 0 3px color-mix(in srgb, currentColor 20%, transparent)}
+.hoy-badge .puertas{color:var(--muted); letter-spacing:.04em}
+.hoy-detalle{color:var(--ink2); font-size:14.5px; margin-top:7px; max-width:46ch}
+.hoy-gate{padding:18px 20px 20px; background:var(--card2); border-left:4px solid var(--gate-col); min-width:0}
+.hoy-motivo{font:600 16.5px/1.3 'Barlow', sans-serif}
+.hoy-accion{font-size:13.5px; color:var(--ink2); margin-top:5px}
+.hoy-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+/* las tres puertas, con su regla en cristiano: el semáforo tiene que poder explicarse solo */
+.puertas{margin-top:10px; border-top:1px solid var(--hairline); padding-top:8px}
+.puertas summary{cursor:pointer; font:600 12px/1.4 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.puertas summary:hover{color:var(--ink2)}
+.puerta{display:grid; grid-template-columns:auto 1fr; gap:4px 9px; padding:6px 0; border-bottom:1px solid var(--hairline)}
+.puerta:last-child{border-bottom:0}
+.puerta .mk{grid-row:span 2; width:9px; height:9px; border-radius:50%; margin-top:5px; background:var(--hairline2)}
+.puerta.abierta .mk{background:var(--gate-col)}
+.puerta .nom{font:600 13.5px/1.2 'Barlow', sans-serif}
+.puerta.abierta .nom::after{content:" · abierta"; color:var(--gate-col); font-weight:600}
+.puerta .val{font-size:13px; color:var(--ink2)}
+.puerta .reg{grid-column:2; font-size:12px; color:var(--muted)}
+@media (max-width:700px){
+  .hoy-hero{grid-template-columns:1fr}
+  .hoy-gate{border-left:0; border-top:4px solid var(--gate-col)}
+}
+
+.semana-aviso{margin-top:10px; padding:8px 12px; border-radius:9px; font-size:13px; color:var(--ink2);
+  background:color-mix(in srgb, var(--accent) 8%, var(--card)); border:1px solid color-mix(in srgb, var(--accent) 28%, transparent)}
+.semana-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:14px; margin-top:14px}
+@media (max-width:760px){ .semana-grid{grid-template-columns:1fr} }
+.discos{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0 4px}
+.disco-group{display:flex; gap:10px; align-items:center; flex:none}
+@media (max-width:430px){
+  .disco{width:38px; height:38px}
+  .disco-group{gap:7px}
+  .discos{gap:7px}
+  .disco-sep{height:28px}
+  .disco .dl{transform:translateY(-10px); font-size:9px}
+}
+.disco{
+  width:46px; height:46px; border-radius:50%; position:relative; flex:none;
+  display:grid; place-items:center;
+}
+.disco::after{content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--card); box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.disco.hecho{color:#fff; box-shadow:inset 0 0 0 3px rgba(255,255,255,.28), inset 0 0 0 8px rgba(0,0,0,.14), var(--shadow)}
+.disco.hecho.gym{background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--upper) 80%, #fff), var(--upper) 62%)}
+.disco.hecho.run{background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--run) 80%, #fff), var(--run) 62%)}
+.disco.pend{border:2.5px dashed var(--hairline2); background:var(--card2)}
+.disco.pend::after{background:var(--ground); box-shadow:none}
+.disco .dl{position:relative; z-index:1; transform:translateY(-12px); font:800 10px/1 'Barlow Condensed', sans-serif; letter-spacing:.05em; color:inherit}
+.disco.pend .dl{color:var(--muted)}
+.disco-sep{width:2px; height:34px; background:var(--hairline); border-radius:1px; flex:none}
+.semana-nums{display:flex; gap:22px; margin-top:8px}
+.semana-nums .n{font:600 26px/1.05 'Barlow', sans-serif}
+.semana-nums .n small{font-size:14px; font-weight:400; color:var(--ink2)}
+.semana-dias{display:flex; gap:6px; margin-top:12px; flex-wrap:wrap}
+.dia-slot{width:40px; text-align:center}
+.dia-slot .dd{font:600 10.5px/1 'Barlow Condensed', sans-serif; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; margin-bottom:4px}
+.dia-slot .db{height:26px; border-radius:7px; background:var(--card2); border:1px solid var(--hairline); display:grid; place-items:center; font:600 10px/1 'Barlow Condensed', sans-serif; color:#fff; text-transform:uppercase; letter-spacing:.03em; overflow:hidden}
+.dia-slot.today .dd{color:var(--accent-ink)}
+.dia-slot.today .db{border-color:var(--accent)}
+.dia-slot .db.futuro{background:transparent; border-style:dashed}
+
+.camino{margin-top:14px}
+.novedades{display:grid; gap:8px; margin-top:4px}
+.novedad{display:flex; align-items:baseline; gap:12px; padding:9px 12px; border-radius:10px; background:var(--card2); border:1px solid var(--hairline)}
+.novedad.fresca{background:color-mix(in srgb, var(--run) 9%, var(--card)); border-color:color-mix(in srgb, var(--run) 30%, var(--hairline))}
+.novedad .nf{flex:none; min-width:52px; font:600 11px/1.3 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.novedad.fresca .nf{color:var(--good-text)}
+.novedad .nt{font-size:14.5px; color:var(--ink)}
+.datos-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px}
+.dato{background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:14px 16px 13px; box-shadow:var(--shadow); min-width:0}
+.dato .dv{font:800 34px/1.05 'Barlow Condensed',sans-serif; letter-spacing:.005em; color:var(--ink); font-variant-numeric:tabular-nums}
+.dato .dv small{font:600 15px/1 'Barlow',sans-serif; color:var(--ink2)}
+.dato .dv .dv-txt{font-size:25px}
+.dato .dv .dv-txt::first-letter{text-transform:uppercase}
+.dato .dl{font-size:13.5px; color:var(--ink); margin-top:5px; font-weight:600}
+.dato .dc{font-size:12.5px; color:var(--ink2); margin-top:3px; line-height:1.4}
+@media (max-width:430px){ .datos-grid{grid-template-columns:1fr 1fr; gap:8px} .dato{padding:11px 12px} .dato .dv{font-size:27px} .dato .dv .dv-txt{font-size:19px} }
+.dato-dia{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; margin-top:14px; padding:12px 16px;
+  background:color-mix(in srgb, var(--accent) 7%, var(--card)); border:1px solid color-mix(in srgb, var(--accent) 22%, var(--hairline)); border-radius:12px}
+.dato-dia .dd-k{font:600 11px/1.3 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--accent-ink)}
+.dato-dia .dd-t{flex:1 1 260px; font-size:14.5px; color:var(--ink)}
+.dato-dia .dd-a{font-size:12.5px; white-space:nowrap}
+.vit-h{font:600 12.5px/1.3 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:18px 0 8px}
+.trofeo .tv small{font-size:13px; font-weight:400; color:var(--ink2)}
+.cuentas{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:4px 0 8px}
+.cuenta{background:var(--card2); border:1px solid var(--hairline); border-radius:10px; padding:9px 12px; min-width:0}
+.cuenta .cl{font:600 11px/1.3 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cuenta .cv{font:800 25px/1.1 'Barlow Condensed',sans-serif; margin-top:2px}
+.cuenta .cs{font-size:12px; line-height:1.35; color:var(--ink2); margin-top:2px}
+.camino-km{margin:4px 0 0}
+@media (max-width:520px){ .cuentas{gap:6px} .cuenta{padding:7px 8px} .cuenta .cv{font-size:20px} .cuenta .cs{font-size:11px} }
+.ult-bloque + .ult-bloque{margin-top:12px; padding-top:12px; border-top:1px solid var(--hairline)}
+.ult-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 8px; margin-bottom:6px}
+.ult-head .fact{margin:0}
+.ult-tag{font:600 10.5px/1 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:.1em; padding:4px 7px 3px; border-radius:5px; color:#fff}
+.ult-tag.run{background:var(--run)} .ult-tag.gym{background:var(--upper)}
+.ult-nums{display:flex; gap:22px; margin:2px 0 4px}
+.ult-nums .un{font:600 24px/1.1 'Barlow',sans-serif}
+.ult-nums small{font-size:13px; color:var(--ink2)}
+.ult-zona{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.ult-zona .zona{width:220px; max-width:100%; height:auto}
+.ult-zona .fact{margin:0}
+.vital .barra{height:6px; border-radius:3px; background:var(--card2); border:1px solid var(--hairline); margin:7px 0 9px; overflow:hidden}
+.vital .barra > span{display:block; height:100%; background:var(--run); border-radius:3px}
+.ladder-resumen{font-size:14px; color:var(--ink2); margin:2px 0 6px; max-width:80ch}
+.card-sub{font-size:13.5px; color:var(--ink2); margin:4px 0 6px; max-width:75ch}
+.sec-first{margin-top:6px}
+.cuerpo-num{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.cuerpo-num .fact{margin:0}
+.sm-card .pct{font:600 11.5px/1 'Barlow Condensed',sans-serif; letter-spacing:.06em; padding:3px 6px 2px; border-radius:5px; margin-left:6px}
+.sm-card .pct.ok{background:color-mix(in srgb, var(--good) 16%, transparent); color:var(--good-text)}
+.sm-card .pct.baja{background:color-mix(in srgb, var(--warn) 22%, transparent); color:var(--ink)}
+.vitales{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:14px}
+.vital{position:relative; overflow:hidden; background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:13px 15px 8px; box-shadow:var(--shadow)}
+.vital .label{font:600 11.5px/1.3 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.vital .value{font:600 27px/1.15 'Barlow', sans-serif; margin-top:2px}
+.vital .value small{font-size:14px; font-weight:400; color:var(--ink2)}
+.vital .ctx{font-size:12.5px; color:var(--ink2); margin:1px 0 4px}
+.vital .spark{display:block; width:100%; height:34px; margin-top:2px}
+
+.avisos{display:flex; flex-direction:column; gap:8px; margin-top:14px}
+.aviso{display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--hairline); border-left-width:4px; border-radius:10px; padding:10px 14px; box-shadow:var(--shadow); font-size:14px; color:var(--ink2)}
+.aviso.crit{border-left-color:var(--crit)} .aviso.warn{border-left-color:var(--warn)} .aviso.info{border-left-color:var(--accent)}
+.aviso b{color:var(--ink)}
+
+.marcas{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px 16px; margin-top:8px}
+.marca{display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--hairline); padding:4px 0; font-size:13.5px}
+.marca .mv{font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+/* ============ Selector de fuerza ============ */
+.fz-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px}
+.segmented{display:inline-flex; background:var(--card2); border:1px solid var(--hairline2); border-radius:9px; padding:3px; gap:2px}
+.segmented button{
+  border:0; background:none; padding:7px 13px; border-radius:7px; cursor:pointer;
+  font:600 12.5px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--ink2);
+}
+.segmented button.active{background:var(--card); color:var(--ink); box-shadow:var(--shadow)}
+.exselect{
+  font:600 14px/1.2 'Barlow', sans-serif; color:var(--ink); background:var(--card);
+  border:1px solid var(--hairline2); border-radius:9px; padding:8px 12px; max-width:100%;
+}
+.range-toggle{display:inline-flex; gap:2px; background:var(--card2); border:1px solid var(--hairline2); border-radius:8px; padding:2px}
+.range-toggle button{border:0; background:none; padding:4px 10px; border-radius:6px; cursor:pointer; font:600 11.5px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.range-toggle button.active{background:var(--card); color:var(--ink); box-shadow:var(--shadow)}
+.ex-meta{display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 4px; font-size:13.5px; color:var(--ink2); align-items:center}
+.ex-meta b{color:var(--ink); font-weight:600}
+
+/* sparkline cards (8 grandes) */
+.sm-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px}
+@media (max-width:760px){ .sm-grid{grid-template-columns:1fr 1fr} }
+.sm-card{background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:12px 14px 10px; box-shadow:var(--shadow); cursor:pointer; text-align:left}
+.sm-card:hover{border-color:var(--muted)}
+.sm-card.active{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, var(--card))}
+.sm-card h4{margin:0; font:600 13.5px/1.25 'Barlow', sans-serif}
+.sm-card .best{font:600 22px/1.15 'Barlow', sans-serif; margin-top:2px}
+.sm-card .best small{font-size:12px; font-weight:400; color:var(--muted)}
+.sm-card .spark{display:block; width:100%; height:40px; margin-top:6px}
+
+/* ============ Muro de PRs denso ============ */
+.cinta{display:flex; gap:16px; flex-wrap:wrap; align-items:center; font-size:14px; color:var(--ink2); margin-bottom:12px}
+.cinta b{color:var(--ink)}
+details.mes{border:1px solid var(--hairline); border-radius:12px; background:var(--card); box-shadow:var(--shadow); margin-bottom:10px; overflow:hidden}
+details.mes summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:11px 16px;
+  font:800 14px/1 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--ink2);
+}
+details.mes summary::-webkit-details-marker{display:none}
+details.mes summary::after{content:"▸"; margin-left:auto; transition:transform .15s; color:var(--muted)}
+details.mes[open] summary::after{transform:rotate(90deg)}
+.prrow{display:grid; grid-template-columns:30px 1fr auto 62px; gap:12px; align-items:center; padding:8px 16px; border-top:1px solid var(--hairline); font-size:14px}
+.prrow .mini-plate{
+  width:26px; height:26px; border-radius:50%; position:relative; color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3), inset 0 0 0 5px rgba(0,0,0,.15);
+}
+.prrow .mini-plate::after{content:""; position:absolute; inset:0; margin:auto; width:6px; height:6px; border-radius:50%; background:var(--card)}
+.prrow .pr-name{min-width:0}
+.prrow .pr-name .nn{font-weight:600}
+.prrow .pr-name .tt{font-size:12px; color:var(--muted)}
+.prrow .pr-val{font:600 17px/1 'Barlow Condensed', sans-serif; white-space:nowrap}
+.prrow .pr-when{font-size:12px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+
+/* ============ Leyendas y gráficas ============ */
+.legend{display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:13px; color:var(--ink2); margin:4px 0 2px}
+.legend .li{display:inline-flex; align-items:center; gap:6px}
+.legend .sw{width:10px; height:10px; border-radius:3px; flex:none}
+.chart{position:relative; width:100%}
+.chart svg{display:block; width:100%; height:auto}
+.tooltip{
+  position:absolute; pointer-events:none; z-index:20; opacity:0; transition:opacity .12s;
+  background:var(--ink); color:var(--ground); border-radius:7px; padding:7px 10px;
+  font-size:12.5px; line-height:1.45; max-width:260px; box-shadow:var(--shadow);
+}
+.tooltip b{font-weight:600}
+.tooltip .tt-date{opacity:.75; font-size:11.5px}
+details.tbl{margin-top:8px; border-top:1px solid var(--hairline); padding-top:8px}
+.card > details.tbl:first-child{margin-top:0; border-top:0; padding-top:0}
+details.tbl summary{cursor:pointer; font:600 12px/1.4 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); list-style:none; display:inline-flex; align-items:center; gap:6px}
+details.tbl summary::before{content:"▸"; transition:transform .15s}
+details.tbl[open] summary::before{transform:rotate(90deg)}
+details.tbl summary::-webkit-details-marker{display:none}
+.tbl-scroll{overflow-x:auto; margin-top:8px}
+table{border-collapse:collapse; width:100%; font-size:13.5px}
+th{font:600 11.5px/1.3 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); text-align:left; padding:6px 10px; border-bottom:1px solid var(--hairline2); white-space:nowrap}
+td{padding:6px 10px; border-bottom:1px solid var(--hairline); font-variant-numeric:tabular-nums; vertical-align:top}
+td.num, th.num{text-align:right}
+.caveat{font-size:13px; color:var(--muted); margin-top:6px; max-width:70ch}
+.caveat b{color:var(--ink2)}
+
+/* ============ Calendario ============ */
+.cal-scroll{overflow-x:auto; padding-bottom:6px}
+.cal{display:grid; grid-auto-flow:column; gap:3px; width:max-content}
+.cal-col{display:grid; grid-template-rows:repeat(7,15px); gap:3px}
+.cal-cell{width:15px; height:15px; border-radius:3.5px; background:var(--card2); border:1px solid var(--hairline)}
+.cal-cell.off{background:var(--card2)}
+.cal-cell.has{border-color:transparent; cursor:pointer}
+/* El color de cada día va por CLASE, no con style.background="var(--x)" desde JS: hay WebViews
+   (los navegadores embebidos de algunas apps, Safari antiguo) que no resuelven un var() aplicado así y
+   dejaban la celda en blanco — el calendario se veía sin pintar. */
+.cal-cell.c-upper{background:var(--upper)}
+.cal-cell.c-lower{background:var(--lower)}
+.cal-cell.c-running{background:var(--run)}
+.cal-cell.c-otro{background:var(--otro)}
+.cal-months{display:grid; grid-auto-flow:column; width:max-content; font:600 11.5px/1 'Barlow Condensed', sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+.cal-days{display:grid; grid-template-rows:repeat(7,15px); gap:3px; margin-right:8px; font:600 10.5px/15px 'Barlow Condensed', sans-serif; color:var(--muted); text-transform:uppercase}
+/* ancho de etiqueta = paso de columna (celda 15 + gap 3). Si estos dos números se separan,
+   la fila de meses y la rejilla dejan de cuadrar y sobran/faltan columnas al final. */
+.cal-ml{width:18px}
+.cal-wrap{display:flex; align-items:flex-end}
+/* Móvil: va DESPUÉS de las reglas base a propósito. Estuvo arriba, junto al resto de overrides,
+   y como .cal-cell se redefine aquí abajo con la misma especificidad, el 20px nunca se aplicaba:
+   las celdas seguían a 15 px (paso de columna 18) mientras .cal-ml sí crecía a 23 px por un
+   !important. Resultado: la fila de meses acababa 128 px más ancha que la rejilla, el scroll
+   llegaba hasta la etiqueta del último mes y debajo no había ya ninguna celda: se veía vacío.
+   El paso de columna (celda + gap) y el ancho de etiqueta TIENEN que coincidir: 20 + 3 = 23. */
+@media (max-width:760px){
+  .cal-cell{width:20px; height:20px}
+  .cal-col{grid-template-rows:repeat(7,20px)}
+  .cal-days{grid-template-rows:repeat(7,20px); font-size:11px; line-height:20px}
+  .cal-ml{width:23px}
+}
+
+/* ============ Fases / historia ============ */
+.phase-band{display:flex; width:100%; border-radius:8px; overflow:hidden; border:1px solid var(--hairline); min-height:52px}
+.phase-seg{position:relative; padding:8px 10px; min-width:0; border-right:1px solid var(--ground)}
+.phase-seg:last-child{border-right:0}
+.phase-seg .pl{font:600 11.5px/1.2 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.phase-seg .pd{font-size:10.5px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.phase-seg.trabajo{background:color-mix(in srgb, var(--accent) 14%, var(--card))}
+.phase-seg.descarga{background:color-mix(in srgb, var(--s-aqua) 16%, var(--card))}
+.phase-seg.reset{background:color-mix(in srgb, var(--s-yellow) 18%, var(--card))}
+.phase-seg.off{background:var(--card2)}
+.story{border-left:2px solid var(--hairline2); margin-left:9px; padding-left:20px; display:flex; flex-direction:column; gap:14px; margin-top:18px}
+.story-item{position:relative; max-width:70ch}
+.story-item::before{content:""; position:absolute; left:-26px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--ground)}
+.story-item .when{font:600 12px/1.4 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.09em; color:var(--muted)}
+.story-item .wt{color:var(--ink2); font-size:14px}
+
+/* ============ Vitrina ============ */
+.vitrina{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+.trofeo{background:var(--card); border:1px solid var(--hairline); border-radius:12px; padding:13px 15px; box-shadow:var(--shadow); text-align:center}
+.trofeo .tv{font:600 26px/1.1 'Barlow', sans-serif}
+.trofeo .tl{font:600 11px/1.4 'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-top:2px}
+
+/* ============ Molestias / auditoría ============ */
+.inj{display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--hairline)}
+.inj:last-child{border-bottom:0}
+.inj .when{flex:none; width:78px; color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums; padding-top:2px}
+.inj .what{font-size:14px; color:var(--ink2)}
+details.acc{border:1px solid var(--hairline); border-left-width:4px; border-radius:10px; background:var(--card); box-shadow:var(--shadow); margin-bottom:8px}
+details.acc summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:11px 15px; flex-wrap:wrap}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"▸"; margin-left:auto; color:var(--muted); transition:transform .15s}
+details.acc[open] summary::after{transform:rotate(90deg)}
+details.acc .sev{font:800 10.5px/1 'Barlow Condensed', sans-serif; letter-spacing:.14em; text-transform:uppercase}
+details.acc h3{font-size:15px}
+details.acc .body{padding:0 15px 13px; font-size:14px; color:var(--ink2); max-width:75ch}
+details.acc .body .f-fix{margin-top:6px; font-size:13.5px}
+details.acc.crit{border-left-color:var(--crit)} details.acc.crit .sev{color:var(--crit)}
+details.acc.warn{border-left-color:var(--warn)} details.acc.warn .sev{color:color-mix(in srgb, var(--warn) 75%, var(--ink))}
+details.acc.ok{border-left-color:var(--good)} details.acc.ok .sev{color:var(--good-text)}
+details.acc.info{border-left-color:var(--accent)} details.acc.info .sev{color:var(--accent-ink)}
+
+footer{margin-top:40px; border-top:1px solid var(--hairline); padding:20px 0 30px; color:var(--muted); font-size:12.5px}
+footer .wrap{display:flex; flex-direction:column; gap:6px; max-width:1080px}
+
+.reveal{opacity:0; transform:translateY(8px); transition:opacity .3s ease, transform .3s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none} }
+</style>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">__TITULO__</span>
+      <span class="eyebrow">__SUBTITULO__</span>
+    </div>
+    <nav class="tabs" id="tabsTop" aria-label="Vistas"></nav>
+  </div>
+</header>
+<nav class="tabbar" id="tabsBottom" aria-label="Vistas"></nav>
+
+<main class="wrap">
+
+  <!-- ================= HOY ================= -->
+  <section class="view" id="view-hoy">
+    <div id="staleBanner"></div>
+
+    <div id="hoyHero"></div>
+
+    <div class="card camino" id="camino">
+      <div class="card-head"><h3>Camino a la carrera</h3><span class="card-note" id="caminoNote"></span></div>
+      <div class="cuentas" id="cuentas"></div>
+      <div class="chart" id="caminoTrack"></div>
+      <div class="legend camino-leyenda" id="caminoLeyenda"></div>
+      <p class="fact camino-km" id="caminoKm"></p>
+    </div>
+
+    <div class="semana-grid">
+      <div class="card">
+        <div class="card-head"><h3>La semana, en discos</h3><span class="card-note" id="semanaDiana"></span></div>
+        <div class="discos" id="discos"></div>
+        <div class="semana-nums" id="semanaNums"></div>
+        <div id="semanaNota"></div>
+        <div class="semana-dias" id="semanaDias"></div>
+        <div id="planList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Últimas sesiones</h3></div>
+        <div id="ultimaSesion"></div>
+      </div>
+    </div>
+
+    <div class="vitales" id="vitales"></div>
+
+    <div class="dato-dia" id="datoDia"></div>
+
+    <div class="avisos" id="avisos"></div>
+  </section>
+
+  <!-- ================= ENTRENO ================= -->
+  <section class="view" id="view-entreno">
+    <div class="view-head">
+      <h2>Entreno</h2>
+      <p class="lead">Arriba, el running: cómo crece la base. Abajo, el gym: si aguantan las cargas. Con un plan de carrera el gym es de mantenimiento: no se buscan récords, se defienden.</p>
+    </div>
+
+    <div class="sec sec-first">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M4 14 L9 9 L13 13 L20 6"/><path d="M20 10 V6 H16"/></svg></div><h2>Running</h2><div class="sec-bar"></div></div>
+      <div class="card" id="ladderCard">
+        <div class="card-head"><h3>Tirada larga, semana a semana</h3><span class="card-note" id="ladderNote"></span></div>
+        <p class="ladder-resumen" id="ladderResumen"></p>
+        <div class="chart" id="chartLadder"></div>
+      </div>
+      <div class="grid c2" style="margin-top:14px">
+        <div class="card">
+          <div class="card-head"><h3>Km por semana</h3><span class="spacer"></span><div class="range-toggle" id="runMode"></div></div>
+          <p class="card-sub" id="runSub"></p>
+          <div class="legend" id="runLegend"></div>
+          <div class="chart" id="chartRuns"></div>
+          <details class="tbl"><summary>Ver tabla de salidas</summary><div class="tbl-scroll" id="runTable"></div></details>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>¿Funciona la base?</h3><span class="card-note" id="efiCardNote"></span></div>
+          <div class="chart" id="chartEfi"></div>
+          <p class="card-sub" id="efiNota"></p>
+        </div>
+      </div>
+      <div class="vitales" id="runTiles" style="margin-top:12px"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M8 7v10M16 7v10M6 9v6M18 9v6M8 12h8"/></svg></div><h2>Gym</h2><div class="sec-bar"></div></div>
+      <p class="card-sub" style="margin:0 0 10px">Porcentaje = la última sesión contra tu mejor marca. Por encima del 90 % se está manteniendo; una caída sostenida, con sueño y pulso bien, sería la señal de revisar proteína, sueño o déficit.</p>
+      <div class="sm-grid" id="smGrid"></div>
+      <div class="fz-controls" style="margin-top:14px">
+        <div class="segmented" id="grupoSeg"></div>
+        <select class="exselect" id="exSelect" aria-label="Ejercicio"></select>
+        <div class="range-toggle" id="exRange"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 id="exTitle"></h3><span class="card-note" id="exUnit"></span></div>
+        <div class="ex-meta" id="exMeta"></div>
+        <div class="chart" id="chartEx"></div>
+        <div class="caveat" id="exCaveat"></div>
+        <details class="tbl"><summary>Ver tabla</summary><div class="tbl-scroll" id="exTable"></div></details>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h2>Muro de récords</h2><div class="sec-bar"></div></div>
+      <div class="card">
+        <details class="tbl"><summary id="prSummary">Ver los récords</summary>
+          <div class="cinta" id="prCinta" style="margin-top:10px"></div>
+          <div id="prWall"></div>
+          <p class="fact">Color del disco por magnitud, como en los discos calibrados: rojo ≥ 100 · azul ≥ 60 · amarillo ≥ 30 · verde &lt; 30.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CUERPO ================= -->
+  <section class="view" id="view-cuerpo">
+    <div class="view-head">
+      <h2>Cuerpo</h2>
+      <p class="lead">¿El cuerpo acompaña? Peso contra la curva del plan, cintura, energía, recuperación y molestias.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Peso corporal</h3><span class="spacer"></span><div class="range-toggle" id="pesoRange"></div></div>
+      <p class="card-sub" id="pesoSub"></p>
+      <div class="legend" id="pesoLegend"></div>
+      <div class="chart" id="chartPeso"></div>
+      <details class="tbl"><summary>Ver tabla de mediciones</summary><div class="tbl-scroll" id="pesoTable"></div></details>
+      <details class="tbl"><summary>La curva guía y los KPIs que mandan</summary><div id="junioAnalysis" style="font-size:14px; color:var(--ink2); max-width:70ch"></div></details>
+    </div>
+
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><h3>Cintura</h3><span class="card-note">KPI nº 1 · se mide el viernes con el pesaje</span></div>
+        <div id="cinturaNum" class="cuerpo-num"></div>
+        <div class="chart" id="chartCintura"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Energía</h3><span class="card-note">una cifra del 1 al 5, una vez por semana</span></div>
+        <p class="card-sub" id="energiaNota" style="margin:0 0 4px"></p>
+        <div class="legend" id="energiaLeyenda"></div>
+        <div class="chart" id="chartEnergia"></div>
+      </div>
+    </div>
+
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><h3>FC en reposo</h3><span class="card-note">lpm · línea = media 7 días</span></div>
+        <div class="chart" id="chartFC"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Sueño</h3><span class="card-note" id="suenoNote">horas · el gate vigila la media de 4 noches contra tu baseline</span></div>
+        <div class="chart" id="chartSueno"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <details class="tbl"><summary>Ver tabla de recuperación</summary><div class="tbl-scroll" id="recuTable"></div></details>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M12 20 C7 15 4 12 4 8.6 C4 6 6 4.5 8.2 4.5 C9.8 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.2 4.5 15.8 4.5 C18 4.5 20 6 20 8.6 C20 12 17 15 12 20 Z"/></svg></div><h2>Molestias</h2><div class="sec-bar"></div></div>
+      <div class="card">
+        <p style="margin-top:0" class="caveat">Las molestias que el bot apunta en los diarios, con su fecha. Si algo suena a lesión, el bot manda al profesional: no diagnostica.</p> 
+        <details class="tbl"><summary id="injSummary">Historial completo</summary><div id="injList"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CURIOSOS ================= -->
+  <section class="view" id="view-curiosos">
+    <div class="view-head">
+      <h2>Datos curiosos</h2>
+      <p class="lead" id="curLead"></p>
+    </div>
+    <div class="card cur-ultimo">
+      <div class="card-head"><h3>Lo último</h3><span class="card-note">aparece solo cuando algo cruza un umbral: una parada de la ruta, una cifra redonda, un récord</span></div>
+      <div class="novedades" id="novedades"></div>
+    </div>
+    <div class="card" style="margin-top:14px" id="rutaCard">
+      <div class="card-head"><h3>Hasta dónde habrías llegado</h3><span class="card-note" id="rutaNota"></span></div>
+      <div class="chart" id="rutaChart"></div>
+      <p class="card-sub" id="rutaTxt"></p>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M4 14 L9 9 L13 13 L20 6"/><path d="M20 10 V6 H16"/></svg></div><h2>Corriendo</h2><div class="sec-bar"></div></div>
+      <div class="datos-grid" id="curCorrer"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M8 7v10M16 7v10M6 9v6M18 9v6M8 12h8"/></svg></div><h2>En el gym</h2><div class="sec-bar"></div></div>
+      <div class="datos-grid" id="curGym"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M20 14.5 A8 8 0 1 1 9.5 4 A6.5 6.5 0 0 0 20 14.5 Z"/></svg></div><h2>Durmiendo y latiendo</h2><div class="sec-bar"></div></div>
+      <div class="datos-grid" id="curCuerpo"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><path d="M8 3 C6 3 5 5 5 8 C5 11 6 12 8 12 C10 12 10 10 10 8 C10 5 9.5 3 8 3 Z M6 14 H9.5 L9 17 C8.8 18.5 6.3 18.5 6.1 17 Z M16 7 C14.5 7 14 9 14 12 C14 14 14.5 16 16 16 C18 16 19 15 19 12 C19 9 18 7 16 7 Z M14.5 18 H18 L17.9 21 C17.7 22.5 15 22.5 14.8 21 Z"/></svg></div><h2>Andando</h2><div class="sec-bar"></div></div>
+      <div class="datos-grid" id="curAndar"></div>
+    </div>
+  </section>
+
+  <!-- ================= REGISTRO ================= -->
+  <section class="view" id="view-registro">
+    <div class="view-head">
+      <h2>Registro</h2>
+      <p class="lead">¿Qué se ha hecho realmente? Todo desde el primer dato: calendario, la diana semanal y las fases.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Calendario de entrenos</h3><span class="card-note" id="calNote">toca una celda para ver la sesión</span></div>
+      <div class="legend" id="calLegend"></div>
+      <div class="cal-scroll" id="calScroll"><div id="cal"></div></div>
+      <div class="caveat" id="calCaveat"></div>
+      <details class="tbl"><summary>Ver tabla de sesiones</summary><div class="tbl-scroll" id="calTable"></div></details>
+    </div>
+
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><h3>Gimnasio por semana</h3><span class="card-note">raya = diana de esa semana (la pone la fase del plan o config.json) · atenuada = por debajo · gris = viaje</span></div>
+        <div class="chart" id="chartGym"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Running por semana</h3><span class="card-note">raya = diana de esa semana (la pone la fase del plan o config.json) · atenuada = por debajo · gris = viaje</span></div>
+        <div class="chart" id="chartRun"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div id="complianceSummary" style="font-size:14px; color:var(--ink2); max-width:75ch"></div>
+      <details class="tbl"><summary>Nota sobre el registro + tabla semanal</summary>
+        <p class="caveat"><b>Ojo con leer esto como adherencia:</b> un hueco en el registro no es un día sin entrenar. Si al principio los entrenos se apuntaban a mano por Telegram y luego empezaron a llegar solos (Apple Health), pon esa fecha en <code>historial.fiable_desde</code> de config.json: la diana de arriba solo cuenta desde ahí.</p>
+        <div class="tbl-scroll" id="weekTable"></div>
+      </details>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-plate"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9 H20 M8 3 V6 M16 3 V6"/></svg></div><h2>Historia del programa</h2><div class="sec-bar"></div></div>
+      <div class="card">
+        <div class="phase-band" id="phaseBand"></div>
+        <div class="legend" style="margin-top:10px" id="phaseLegend"></div>
+      </div>
+      <div class="story" id="story"></div>
+    </div>
+
+  </section>
+
+  <!-- ================= BOT ================= -->
+  <section class="view" id="view-bot">
+    <div class="view-head">
+      <h2>El bot</h2>
+      <p class="lead">¿Me puedo fiar del dato? Auditoría recalculada en cada regeneración contra diarios, CSVs y el estado real de los crons de OpenClaw.</p>
+    </div>
+
+    <div class="card" id="auditVerdict"></div>
+    <div style="margin-top:14px" id="findings"></div>
+
+    <div class="card" style="margin-top:14px">
+      <details class="tbl"><summary>Los crons, uno a uno</summary><div class="tbl-scroll" id="cronTable"></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><h3>Metodología</h3></div>
+      <p class="caveat" style="margin-top:0">Fuentes: <span id="nDiarios"></span> días con registro: <code>data/sesiones.jsonl</code>, que escribe el bot en cada sesión (y, si los hay, extractos de diarios antiguos de <code>memory/</code>, ver <code>panel/instrucciones_extraccion.md</code>), <code>data/*.csv</code> del bot, planes y crons de OpenClaw consultados en vivo. Los pesos «por lado» se convierten a totales (barra de 20 kg donde aplica); mancuernas por mano; poleas tal cual. Los huecos del diario son huecos del registro, no necesariamente días sin entrenar.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="footerInfo"></div>
+  </div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+document.documentElement.lang = 'es';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const fmt = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 1});
+const fmt2 = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 2});
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIA = ['L','M','X','J','V','S','D'];
+const DIA_LARGO = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+
+function d2t(s){ return new Date(s + 'T12:00:00').getTime(); }
+function iso(d){ return d.toISOString().slice(0, 10); }
+function fdate(s){ const d = new Date(s + 'T12:00:00'); return d.getDate() + ' ' + MES[d.getMonth()]; }
+function fdateY(s){ const d = new Date(s + 'T12:00:00'); return d.getDate() + ' ' + MES[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); }
+function haceDias(s, ref){ return Math.round((d2t(ref) - d2t(s)) / 86400000); }
+function enCurso(mondayISO){ const fin = iso(new Date(d2t(mondayISO) + 6 * 86400000)); return mondayISO <= HOY_ISO && HOY_ISO <= fin; }
+function haceTxt(n){ return n <= 0 ? 'hoy' : n === 1 ? 'ayer' : `hace ${n} días`; }
+function el(tag, attrs, html){ const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+function svg(tag, attrs){ const e = document.createElementNS('http://www.w3.org/2000/svg', tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function cap(s){ s = String(s == null ? '' : s).trim(); return s ? s[0].toUpperCase() + s.slice(1) : 'Sin diagnóstico del gate'; }
+
+// ¿Está el usuario fuera ese día? Devuelve la ausencia o null. Sin esto, una semana de
+// vacaciones se pintaría igual que una en la que no apareció.
+function ausenciaEn(iso){
+  return (DATA.ausencias || []).find(a => a.desde <= iso && a.hasta >= iso) || null;
+}
+function ausenciaSemana(lunesISO){
+  const dom = iso(new Date(d2t(lunesISO) + 6 * 86400000));
+  return (DATA.ausencias || []).find(a => a.desde <= dom && a.hasta >= lunesISO) || null;
+}
+
+// Pasos del día: en una semana sin gimnasio son LA señal de actividad, no un adorno.
+function vitalPasos(){
+  const act = DATA.actividad || [];
+  if (!act.length) return {l: 'Pasos', v: '—', c: 'aún sin datos de Apple Health', spark: null};
+  const ult = act[act.length - 1];
+  const ultimos = act.slice(-14).map(a => a.pasos).filter(v => v != null);
+  const media = ultimos.length ? Math.round(ultimos.reduce((s, v) => s + v, 0) / ultimos.length) : null;
+  const km = ult.km ? ` · ${fmt2.format(ult.km)} km` : '';
+  return {l: 'Pasos', v: ult.pasos != null ? fmt.format(ult.pasos) : '—',
+    c: `${fdate(ult.date)}${km}` + (media ? ` · media ${fmt.format(media)}` : ''),
+    spark: act.slice(-14).map(a => a.pasos), col: 'var(--s-aqua)'};
+}
+
+// Etiqueta corta y canónica del plan del día para el titular de Hoy. El texto completo que
+// escribe el bot se muestra debajo, así que aquí solo interesa el nombre de la sesión.
+// El bot a veces antepone la fase («Base sem 4/13 · descarga: …»): el panel ya la enseña arriba,
+// así que se quita para que el titular sea la sesión y no la fase.
+function sinFase(t){ return String(t || '').replace(/^[^:]{0,60}\bsem(ana)?\s*\d+\s*\/\s*\d+[^:]*:\s*/i, ''); }
+function planTitulo(t){
+  const s = sinFase(t).toLowerCase();
+  if (!s) return 'Sin plan';
+  if (/^descanso|descanso activo/.test(s)) return 'Descanso';
+  if (/test|10k|10 km cronometrado/.test(s)) return 'Test 10K';
+  const gym = /upper a/.test(s) ? 'Upper A' : /upper b/.test(s) ? 'Upper B'
+    : /lower a/.test(s) ? 'Lower A' : /lower b/.test(s) ? 'Lower B' : /lower/.test(s) ? 'Lower' : null;
+  const run = /tirada larga|\blarga\b/.test(s) ? 'Tirada larga' : /interval|series/.test(s) ? 'Series'
+    : /umbral|tempo|progresivo/.test(s) ? 'Calidad' : /zona 2|z2|rodaje|correr|running/.test(s) ? 'Rodaje Z2' : null;
+  if (gym && run) return `${gym} + ${run}`;
+  return gym || run || sinFase(t).split(/[(:,;]/)[0].trim() || 'Sin plan';
+}
+
+// Código de color de las sesiones: UNA sola definición para todas las vistas. Antes la tira de
+// la semana de Hoy pintaba de azul (--upper) cualquier sesión de gym, así que un "Lower A" salía
+// azul ahí y magenta en el calendario de Registro, contradiciendo su propia leyenda.
+const SESCOL = {upper: 'var(--upper)', lower: 'var(--lower)', running: 'var(--run)', otro: 'var(--otro)'};
+const catSesion = s => s.kind === 'running' ? 'running'
+  : (s.kind === 'gym' ? (/lower/i.test(s.name || '') ? 'lower' : 'upper') : 'otro');
+
+// lo personal llega de config.json (build_data.py lo copia en DATA.config): aquí solo hay
+// valores por defecto por si se abre un data.json antiguo
+const CFG = DATA.config || {};
+const PANEL_CFG = CFG.panel || {};
+const RUN_CFG = CFG.running || {};
+const ZONA_FACIL = RUN_CFG.zona_facil || [130, 148];     // lpm: la zona fácil del plan
+const TOPE_FACIL = RUN_CFG.tope_facil || 150;            // lpm: por encima ya no es fácil
+const FC_REF = RUN_CFG.fc_referencia || 145;             // pulso de referencia para comparar rodajes fáciles
+const RANGO_FACIL = RUN_CFG.rango_rodajes_faciles || [125, 152];
+const PROF = (CFG.nutricion || {}).profesional || null;  // con quién se revisa la comida (opcional)
+const esFacil = r => r.ritmo_num && r.fc && r.fc >= RANGO_FACIL[0] && r.fc <= RANGO_FACIL[1]
+  && !/interval|serie|test|tempo|umbral/i.test((r.tipo || '') + ' ' + (r.name || ''));
+
+// "hoy" del cliente, acotado al rango con datos para los cálculos de la semana
+const HOY_REAL = new Date(); HOY_REAL.setHours(12, 0, 0, 0);
+const HOY_ISO = iso(HOY_REAL);
+// corte = último día CON datos (sesión, medición o recuperación). NO 'generado': el timer
+// recompila cada hora haya datos nuevos o no, así que 'generado' es siempre hoy y el aviso
+// de datos rancios no saltaría nunca aunque el bot dejara de registrar.
+const CORTE = DATA.corte || DATA.generado;
+const DESFASE = Math.max(0, haceDias(CORTE, HOY_ISO));
+
+function niceTicks(min, max, n){
+  if (min === max){ min -= 1; max += 1; }
+  const span = max - min, step0 = span / Math.max(1, n);
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  let step = mag; for (const m of [1, 2, 2.5, 5, 10]) if (m * mag >= step0){ step = m * mag; break; }
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const out = []; for (let v = lo; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function makeTip(container){
+  const t = el('div', {class: 'tooltip'});
+  container.appendChild(t);
+  return {
+    show(html, px, py){
+      t.innerHTML = html; t.style.opacity = 1;
+      const cw = container.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+      let x = px + 14; if (x + tw > cw - 4) x = px - tw - 14; if (x < 0) x = 4;
+      let y = py - th - 10; if (y < 0) y = py + 14;
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    hide(){ t.style.opacity = 0; }
+  };
+}
+
+/* ---------- redibujado responsivo ---------- */
+const RERENDERS = [];
+function responsive(container, fn, args){
+  container._render = () => fn(container, args);
+  if (!container._registered){ container._registered = true; container.dataset.rr = '1';
+    RERENDERS.push(() => { if (container.clientWidth) container._render(); else container._dirty = true; }); }
+}
+let _rzT;
+addEventListener('resize', () => { clearTimeout(_rzT); _rzT = setTimeout(() => RERENDERS.forEach(f => f()), 180); });
+
+/* ---------- gráfica de líneas/puntos ---------- */
+function lineChart(container, cfg){
+  responsive(container, lineChart, cfg);
+  container.innerHTML = '';
+  const bare = !!cfg.bare;
+  const W = Math.max(120, Math.min(1100, container.clientWidth || 900));
+  const H = cfg.h || 300;
+  const padL = bare ? 2 : (cfg.padL || 46), padR = bare ? 6 : (cfg.padR || 24), padT = bare ? 4 : 14, padB = bare ? 4 : 30;
+  const sv = svg('svg', cfg.aria ? {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria} : {viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true'});
+  container.appendChild(sv);
+  const tip = bare ? null : makeTip(container);
+
+  let series = cfg.series;
+  if (cfg.rangeDays){
+    const cut = iso(new Date(d2t(CORTE) - cfg.rangeDays * 86400000));
+    series = series.map(s => ({...s, points: s.points.filter(p => p.x >= cut)}));
+  }
+  const allPts = series.flatMap(s => s.points).filter(p => p.y != null);
+  if (!allPts.length){ container.innerHTML = '<p class="caveat">Sin datos en este rango.</p>'; return; }
+  let t0 = Math.min(...allPts.map(p => d2t(p.x))), t1 = Math.max(...allPts.map(p => d2t(p.x)));
+  if (cfg.x0 && !cfg.rangeDays) t0 = Math.min(t0, d2t(cfg.x0));
+  if (cfg.x1) t1 = Math.max(t1, d2t(cfg.x1));
+  const tPad = Math.max((t1 - t0) * 0.02, 43200000); t0 -= tPad; t1 += tPad;
+  let ymin = Math.min(...allPts.map(p => p.y)), ymax = Math.max(...allPts.map(p => p.y));
+  (cfg.targetLines || []).forEach(l => { ymin = Math.min(ymin, l.y); ymax = Math.max(ymax, l.y); });
+  (cfg.bands || []).forEach(b => b.points.forEach(p => { ymin = Math.min(ymin, p.lo); ymax = Math.max(ymax, p.hi); }));
+  if (cfg.y0 != null) ymin = Math.min(ymin, cfg.y0);
+  const yr = ymax - ymin || 1; ymin -= yr * (cfg.yPad != null ? cfg.yPad : 0.12); ymax += yr * 0.12;
+  if (cfg.y0 != null && ymin < cfg.y0) ymin = cfg.y0;
+  if (cfg.y1 != null) ymax = cfg.y1;
+  let ticks = niceTicks(ymin, ymax, cfg.ticksN || 5);
+  ymin = ticks[0]; ymax = ticks[ticks.length - 1];
+  const X = t => padL + (t - t0) / (t1 - t0) * (W - padL - padR);
+  const Y = v => cfg.invert
+    ? padT + ((v - ymin) / (ymax - ymin)) * (H - padT - padB)
+    : padT + (1 - (v - ymin) / (ymax - ymin)) * (H - padT - padB);
+
+  if (!bare){
+    for (const v of ticks){
+      sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: 'var(--grid)', 'stroke-width': 1}));
+      const tx = svg('text', {x: padL - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11.5, style: 'font-variant-numeric:tabular-nums'});
+      tx.textContent = cfg.yFmt ? cfg.yFmt(v) : fmt.format(v); sv.appendChild(tx);
+    }
+    const spanDays = (t1 - t0) / 86400000;
+    const mstart = new Date(t0); mstart.setHours(12);
+    if (spanDays > 70){ mstart.setDate(1); } else { const off = (8 - mstart.getDay()) % 7; mstart.setDate(mstart.getDate() + off); }
+    const stepDays = spanDays > 70 ? 'month' : (spanDays > 21 ? 7 : 2);
+    for (let d = new Date(mstart); d.getTime() <= t1;){
+      if (d.getTime() >= t0){
+        const x = X(d.getTime());
+        sv.appendChild(svg('line', {x1: x, x2: x, y1: H - padB, y2: H - padB + 4, stroke: 'var(--axis)'}));
+        const tx = svg('text', {x, y: H - padB + 16, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11.5});
+        tx.textContent = stepDays === 'month' ? MES[d.getMonth()] : (d.getDate() + ' ' + MES[d.getMonth()]);
+        sv.appendChild(tx);
+      }
+      if (stepDays === 'month') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + stepDays);
+    }
+    sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: 'var(--axis)', 'stroke-width': 1}));
+    for (const l of cfg.targetLines || []){
+      sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(l.y), y2: Y(l.y), stroke: l.color || 'var(--axis)', 'stroke-width': 1}));
+    }
+  }
+
+  // franjas: un pasillo sombreado entre lo y hi (p. ej. la curva guía ± el margen)
+  for (const b of cfg.bands || []){
+    const bp = b.points.map(p => ({x: X(d2t(p.x)), lo: Y(p.lo), hi: Y(p.hi)}));
+    if (bp.length < 2) continue;
+    const d = 'M' + bp.map(p => `${p.x},${p.hi}`).join('L') + 'L' + bp.slice().reverse().map(p => `${p.x},${p.lo}`).join('L') + 'Z';
+    sv.appendChild(svg('path', {d, style: `fill:${b.color}`}));
+  }
+  for (const s of series){
+    const pts = s.points.filter(p => p.y != null).map(p => ({...p, px: X(d2t(p.x)), py: Y(p.y)}));
+    if (!pts.length) continue;
+    if ((s.area || bare) && pts.length > 1){
+      const d0 = 'M' + pts.map(p => `${p.px},${p.py}`).join('L') + `L${pts[pts.length-1].px},${H - padB}L${pts[0].px},${H - padB}Z`;
+      sv.appendChild(svg('path', {d: d0, fill: s.color, opacity: 0.1}));
+    }
+    if (!s.dotsOnly && pts.length > 1){
+      const d1 = 'M' + pts.map(p => `${p.px},${p.py}`).join('L');
+      sv.appendChild(svg('path', {d: d1, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...(s.dash ? {'stroke-dasharray': s.dash} : {})}));
+    }
+    if (bare){
+      const last = pts[pts.length - 1];
+      sv.appendChild(svg('circle', {cx: last.px, cy: last.py, r: 3.5, fill: s.color}));
+      continue;
+    }
+    if (s.dots !== false){
+      for (const p of pts){
+        const r = p.pr ? 5.5 : (s.r || 4);
+        sv.appendChild(svg('circle', {cx: p.px, cy: p.py, r: r + 2, fill: 'var(--card)'}));
+        sv.appendChild(svg('circle', {cx: p.px, cy: p.py, r, fill: s.color}));
+        if (p.pr) sv.appendChild(svg('circle', {cx: p.px, cy: p.py, r: r + 4.5, fill: 'none', stroke: s.color, 'stroke-width': 1.5}));
+      }
+    }
+    if (s.endLabel !== false){
+      const last = pts[pts.length - 1];
+      const tx = svg('text', {x: last.px + 9, y: last.py + 4, fill: 'var(--ink2)', 'font-size': 12, 'font-weight': 600});
+      tx.textContent = s.endFmt ? s.endFmt(last.y) : fmt.format(last.y);
+      sv.appendChild(tx);
+    }
+    s._pts = pts;
+  }
+  if (bare) return;
+
+  for (const l of cfg.targetLines || []){
+    const tx = svg('text', {x: padL + 4, y: Y(l.y) - 5, 'text-anchor': 'start', fill: 'var(--ink2)', 'font-size': 11,
+      'font-weight': 600, stroke: 'var(--card)', 'stroke-width': 3.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round'});
+    tx.textContent = l.label; sv.appendChild(tx);
+  }
+
+  const cross = svg('line', {y1: padT, y2: H - padB, stroke: 'var(--axis)', 'stroke-width': 1, opacity: 0});
+  sv.appendChild(cross);
+  const hover = svg('rect', {x: padL, y: padT, width: W - padL - padR, height: H - padT - padB, fill: 'transparent'});
+  sv.appendChild(hover);
+  function onmove(ev){
+    const r = sv.getBoundingClientRect();
+    const mx = (ev.clientX - r.left) * W / r.width;
+    let best = null, bd = 1e9;
+    for (const s of series) for (const p of (s._pts || [])){
+      const d = Math.abs(p.px - mx);
+      if (d < bd){ bd = d; best = {s, p}; }
+    }
+    if (!best || bd > 40){ tip.hide(); cross.setAttribute('opacity', 0); return; }
+    cross.setAttribute('x1', best.p.px); cross.setAttribute('x2', best.p.px); cross.setAttribute('opacity', 0.6);
+    const cx = best.p.px * r.width / W, cy = best.p.py * r.height / H;
+    tip.show(best.p.tip || `<b>${fmt.format(best.p.y)}</b><div class="tt-date">${fdate(best.p.x)}</div>`, cx, cy);
+  }
+  hover.addEventListener('pointermove', onmove);
+  hover.addEventListener('pointerdown', onmove);
+  hover.addEventListener('pointerleave', () => { tip.hide(); cross.setAttribute('opacity', 0); });
+}
+
+/* ---------- barras semanales / por semana ---------- */
+function weekBars(container, opts){
+  responsive(container, weekBars, opts);
+  const {rows, key, target, color, stackKey} = opts;
+  container.innerHTML = '';
+  const W = Math.max(280, Math.min(700, container.clientWidth || 560));
+  const H = 200, padL = 30, padR = 10, padT = 16, padB = 34;
+  const sv = svg('svg', opts.aria ? {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opts.aria} : {viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true'});
+  container.appendChild(sv);
+  const tip = makeTip(container);
+  const vals = rows.map(r => typeof key === 'function' ? key(r) : r[key]);
+  // la diana puede cambiar de semana a semana (p. ej. 3+3 en la base, 2+4 en la específica):
+  // con una función se pinta un tramo por semana en vez de una línea fija
+  const tgtOf = r => typeof target === 'function' ? target(r) : target;
+  const tgts = rows.map(tgtOf);
+  const bands = rows.map(r => opts.band ? opts.band(r) : null);
+  const flags = rows.map(r => opts.flag ? opts.flag(r) : null);
+  const maxv = Math.max(1, ...tgts.filter(v => v != null).map(v => v + 1), ...vals,
+    ...bands.filter(Boolean).map(b => b[1] * 1.08), ...vals.map((v, i) => flags[i] ? v * 1.18 : 0));
+  const Y = v => padT + (1 - v / maxv) * (H - padT - padB);
+  const bw = Math.min(18, (W - padL - padR) / rows.length - 3);
+  const yticks = niceTicks(0, maxv, 4);
+  for (const v of yticks){
+    if (v < 0) continue;
+    sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: v === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1}));
+    const tx = svg('text', {x: padL - 7, y: Y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11});
+    tx.textContent = fmt.format(v); sv.appendChild(tx);
+  }
+  rows.forEach((r, i) => {
+    const x = padL + 4 + i * ((W - padL - padR - 6) / rows.length);
+    const v = vals[i];
+    const monday = new Date(r.monday + 'T12:00:00');
+    if (monday.getDate() <= 7){
+      const tx = svg('text', {x: x + bw / 2, y: H - padB + 15, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11});
+      tx.textContent = MES[monday.getMonth()]; sv.appendChild(tx);
+    }
+    const tg = tgts[i];
+    if (bands[i]){
+      // franja = volumen orientativo de la fase; la barra se lee contra ella
+      sv.appendChild(svg('rect', {x: x - 1.5, y: Y(bands[i][1]), width: bw + 3, height: Y(bands[i][0]) - Y(bands[i][1]),
+        style: 'fill:color-mix(in srgb, var(--s-green) 13%, transparent)'}));
+    }
+    // una semana de viaje no se juzga contra la diana: ni atenuada ni «objetivo ✓»
+    const fuera = !!r.ausencia;
+    const met = fuera || tg == null || v >= tg;
+    if (v > 0){
+      const rx = 3, yTop = Y(v);
+      const bar = svg('path', {d: `M${x},${Y(0)} L${x},${yTop + rx} Q${x},${yTop} ${x + rx},${yTop} L${x + bw - rx},${yTop} Q${x + bw},${yTop} ${x + bw},${yTop + rx} L${x + bw},${Y(0)} Z`,
+        fill: fuera ? 'var(--muted)' : color, opacity: fuera ? 0.35 : (met ? 1 : 0.45)});
+      sv.appendChild(bar);
+    } else {
+      sv.appendChild(svg('rect', {x, y: Y(0) - 2, width: bw, height: 2, fill: 'var(--axis)'}));
+    }
+    if (flags[i] && v > 0){
+      const fx = x + bw / 2, fy = Y(v) - 5;
+      sv.appendChild(svg('path', {d: `M${fx - 4},${fy - 6} L${fx + 4},${fy - 6} L${fx},${fy} Z`, fill: 'var(--serious)'}));
+      const ft = svg('text', {x: fx, y: fy - 9, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 10.5, 'font-weight': 600});
+      ft.textContent = flags[i]; sv.appendChild(ft);
+    }
+    if (r.encurso){
+      sv.appendChild(svg('rect', {x: x - 2.5, y: padT, width: bw + 5, height: H - padT - padB, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3', rx: 4}));
+    }
+    const hit = svg('rect', {x: x - 2, y: padT, width: bw + 4, height: H - padT - padB, fill: 'transparent'});
+    const showTip = () => {
+      const rc = sv.getBoundingClientRect();
+      const ctx = r.encurso ? '· en curso' : fuera ? `· ${esc(r.ausencia)}: no se juzga` : tg == null ? '' : (v >= tg ? `· diana ${tg} ✓` : `· diana ${tg}`);
+      const extra = opts.extraTip ? opts.extraTip(r, i) : '';
+      tip.show(`<b>${fmt.format(v)} ${opts.unidad || ''}</b> ${ctx}${extra}<div class="tt-date">semana del ${fdate(r.monday)}</div>`,
+        (x + bw / 2) * rc.width / W, Y(v) * rc.height / H);
+    };
+    hit.addEventListener('pointermove', showTip);
+    hit.addEventListener('pointerdown', showTip);
+    hit.addEventListener('pointerleave', () => tip.hide());
+    sv.appendChild(hit);
+  });
+  if (typeof target === 'function'){
+    // un tramo por semana a la altura de su diana
+    const step = (W - padL - padR - 6) / rows.length;
+    rows.forEach((r, i) => {
+      if (tgts[i] == null) return;
+      const x = padL + 4 + i * step;
+      sv.appendChild(svg('line', {x1: x - 1.5, x2: x + bw + 1.5, y1: Y(tgts[i]), y2: Y(tgts[i]), stroke: 'var(--ink2)', 'stroke-width': 1.5}));
+    });
+    const lastT = tgts[tgts.length - 1];
+    if (lastT != null){
+      const tl = svg('text', {x: W - padR, y: Y(lastT) - 6, 'text-anchor': 'end', fill: 'var(--ink2)', 'font-size': 11, 'font-weight': 600});
+      tl.textContent = 'diana ' + lastT; sv.appendChild(tl);
+    }
+  } else if (target != null){
+    sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(target), y2: Y(target), stroke: 'var(--ink2)', 'stroke-width': 1}));
+    const tl = svg('text', {x: W - padR, y: Y(target) - 4, 'text-anchor': 'end', fill: 'var(--ink2)', 'font-size': 11, 'font-weight': 600});
+    tl.textContent = 'objetivo ' + target; sv.appendChild(tl);
+  }
+}
+
+function buildTable(container, cols, rows){
+  const t = el('table');
+  const tr = el('tr');
+  cols.forEach(c => tr.appendChild(el('th', c.num ? {class: 'num'} : null, esc(c.h))));
+  t.appendChild(tr);
+  rows.forEach(r => {
+    const tr2 = el('tr');
+    cols.forEach(c => tr2.appendChild(el('td', c.num ? {class: 'num'} : null, r[c.k] == null ? '—' : r[c.k])));
+    t.appendChild(tr2);
+  });
+  container.innerHTML = ''; container.appendChild(t);
+}
+
+function sparkline(elm, values, color){
+  // sparkline pura sin ejes sobre un <svg> dado (values: [{x,y}])
+  elm.setAttribute('aria-hidden', 'true');
+  const pts = values.filter(v => v.y != null);
+  if (pts.length < 2){ return; }
+  const W = 120, H = 34;
+  elm.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  elm.setAttribute('preserveAspectRatio', 'none');
+  const xs = pts.map(p => d2t(p.x)), ys = pts.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = t => 2 + (t - x0) / ((x1 - x0) || 1) * (W - 8);
+  const Y = v => 3 + (1 - (v - y0) / ((y1 - y0) || 1)) * (H - 8);
+  const d = 'M' + pts.map(p => `${X(d2t(p.x)).toFixed(1)},${Y(p.y).toFixed(1)}`).join('L');
+  elm.appendChild(svg('path', {d: d + `L${X(x1)},${H}L${X(x0)},${H}Z`, fill: color, opacity: 0.12}));
+  elm.appendChild(svg('path', {d, fill: 'none', stroke: color, 'stroke-width': 1.6, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round'}));
+  const last = pts[pts.length - 1];
+  elm.appendChild(svg('circle', {cx: X(d2t(last.x)), cy: Y(last.y), r: 2.6, fill: color}));
+}
+
+/* ================================================================
+   NAVEGACIÓN
+================================================================ */
+const VIEWS = [
+  {id: 'hoy', label: 'Hoy', icon: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>'},
+  {id: 'entreno', label: 'Entreno', icon: '<path d="M3 12h3M18 12h3M8 7v10M16 7v10M6 9v6M18 9v6M8 12h8"/>'},
+  {id: 'cuerpo', label: 'Cuerpo', icon: '<path d="M12 20 C7 15 4 12 4 8.6 C4 6 6 4.5 8.2 4.5 C9.8 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.2 4.5 15.8 4.5 C18 4.5 20 6 20 8.6 C20 12 17 15 12 20 Z"/>'},
+  {id: 'curiosos', label: 'Curiosos', icon: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'},
+  {id: 'registro', label: 'Registro', icon: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v3M16 3v3M8 13h2M14 13h2M8 17h2"/>'},
+  {id: 'bot', label: 'Bot', icon: '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V5M9 12.5h.01M15 12.5h.01M9.5 15.5h5"/><circle cx="12" cy="4" r="1"/>'},
+];
+const LEGACY = {estado: 'hoy', calendario: 'registro', cumplimiento: 'registro', fuerza: 'entreno', prs: 'entreno',
+  running: 'entreno', recuperacion: 'cuerpo', molestias: 'cuerpo', historia: 'registro', auditoria: 'bot',
+  curiosidades: 'curiosos', datos: 'curiosos', vitrina: 'curiosos'};
+const renderedViews = new Set();
+
+function tabHtml(v){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${v.icon}</svg><span>${v.label}</span>`;
+}
+for (const host of ['tabsTop', 'tabsBottom']){
+  const h = document.getElementById(host);
+  VIEWS.forEach(v => {
+    const b = el('button', {class: 'tab', type: 'button', 'data-view': v.id, 'aria-label': v.label}, tabHtml(v));
+    b.addEventListener('click', () => { location.hash = v.id; });
+    h.appendChild(b);
+  });
+}
+// Lleva el calendario a los días más recientes. Se reintenta porque el ancho real puede no estar
+// resuelto en el primer frame tras mostrar la vista (típico en móvil).
+function ajustarCalendario(){
+  const intentar = () => {
+    const sc = document.querySelector('#calScroll');
+    if (!sc || !sc.scrollWidth) return false;
+    sc.scrollLeft = sc.scrollWidth - sc.clientWidth;
+    return sc.scrollLeft > 0 || sc.scrollWidth <= sc.clientWidth;
+  };
+  requestAnimationFrame(() => { if (!intentar()) setTimeout(intentar, 250); });
+}
+
+function showView(id){
+  id = LEGACY[id] || id;
+  if (!VIEWS.some(v => v.id === id)) id = 'hoy';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+  document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.view === id; t.classList.toggle('active', on); t.setAttribute('aria-current', on ? 'page' : 'false'); });
+  if (!renderedViews.has(id)){ renderedViews.add(id); RENDER[id](); }
+  // El calendario se pinta desde el primer dato hasta hoy y lo que interesa es el final. Reajustar
+  // el scroll CADA vez que se entra en Registro: hacerlo solo al construirlo depende de que el
+  // navegador tenga ya el ancho definitivo, y en móvil eso no siempre se cumple (el último mes
+  // quedaba fuera).
+  if (id === 'registro') ajustarCalendario();
+  requestAnimationFrame(() => document.querySelectorAll(`#view-${id} [data-rr]`).forEach(c => {
+    if (c._dirty){ c._dirty = false; c._render(); }
+  }));
+  scrollTo({top: 0});
+}
+addEventListener('hashchange', () => showView(location.hash.slice(1)));
+
+/* ================================================================
+   RENDERS POR VISTA
+================================================================ */
+const S = DATA.stats;
+const casaMed = DATA.mediciones.filter(m => m.fuente === 'casa' && m.peso_kg);
+const rec = DATA.recuperacion;
+
+/* ---------- HOY ---------- */
+function renderHoy(){
+  const dow = (HOY_REAL.getDay() + 6) % 7;
+  const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const fechaTxt = `${DIA_LARGO[dow]}, ${HOY_REAL.getDate()} de ${MESL[HOY_REAL.getMonth()]}`;
+
+  // fase y semana salen de DATA.fases: si se escriben a mano envejecen sin que nadie lo note
+  const faseAct = DATA.fases.length ? DATA.fases[DATA.fases.length - 1] : null;
+  const semFase = faseAct ? Math.floor(haceDias(faseAct.s, CORTE) / 7) + 1 : null;
+  const semFaseTot = faseAct && faseAct.e_plan ? Math.round((haceDias(faseAct.s, faseAct.e_plan) + 1) / 7) : null;
+  if (DESFASE >= 2){
+    $('#staleBanner').innerHTML = `<div class="stale">⚠ Los datos llegan hasta el <b>${fdate(CORTE)}</b> (${haceTxt(DESFASE)}). Lo que ves es la foto de ese día — regenera el panel para ponerlo al día.</div>`;
+  }
+
+  const g = DATA.gate;
+  const NIVEL = {ok: ['var(--good)', 'OK'], vigilar: ['var(--warn)', 'Vigilar'], alerta: ['var(--crit)', 'Alerta']};
+  // titular = la sesión del día; el gate es la condición. El estado va en la línea del titular
+  // para que en el móvil, con las columnas apiladas, no quede debajo de la sesión.
+  const planHoy = ((DATA.plan_semana && DATA.plan_semana.dias) || {})[HOY_ISO] || null;
+  const ausHoy = ausenciaEn(HOY_ISO);
+  // De viaje, el titular no es una sesión: es dónde está. No se le propone gimnasio.
+  const titulo = ausHoy ? (ausHoy.corto || 'De viaje') : planTitulo(planHoy && planHoy.plan);
+  const esDescanso = !!ausHoy || /^descanso/i.test(titulo);
+  // Dos semáforos: el general (gimnasio) y el de correr, sin la puerta de cargas (las cargas de
+  // gym estancadas no frenan la carrera). Si hoy toca correr, la luz es la de correr.
+  const run = g.carrera || null;
+  const hoyCorre = !!run && /rodaje|larga|carrera|10 ?k|test|z2|zona 2|strides|series|tempo|umbral/i.test((planHoy && planHoy.plan) || titulo);
+  const [luzCol, luzTxt] = NIVEL[hoyCorre ? run.nivel : g.nivel] || NIVEL.vigilar;
+  const dosVeredictos = !!run && run.veredicto !== g.veredicto;
+  const estadoPill = !planHoy ? ''
+    : planHoy.estado === 'hecho' ? '<span class="pill ok"><span class="dot"></span>Hecho</span>'
+    : planHoy.estado === 'saltado' ? '<span class="pill crit"><span class="dot"></span>Saltado</span>' : '';
+
+  $('#hoyHero').innerHTML = `
+    <div class="hoy-hero" style="--gate-col:${luzCol}">
+      <div class="hoy-main">
+        <div class="hoy-eyebrow">${esc(fechaTxt)}${faseAct ? ` · ${esc(faseAct.label)}, semana ${semFase}${semFaseTot ? ' de ' + semFaseTot : ''}` : ''}${PM && PM.semana_actual && tipoSemanaTxt(PM.semana_actual) ? ' · ' + esc(tipoSemanaTxt(PM.semana_actual)) : ''}</div>
+        <div class="hoy-kicker">${planHoy && !esDescanso ? 'Hoy toca' : 'Hoy'}</div>
+        <div class="hoy-linea">
+          <div class="hoy-sesion${esDescanso ? ' descanso' : ''}">${esc(titulo)}</div>
+          <span class="hoy-badge" style="color:${luzCol}"><span class="luz" style="background:${luzCol}"></span><span style="color:var(--ink)">${luzTxt}</span></span>
+          ${estadoPill}
+        </div>
+        <div class="hoy-detalle">${
+          ausHoy ? esc(ausHoy.etiqueta) + '. ' + esc(ausHoy.nota || '')
+          : planHoy ? esc(sinFase(planHoy.plan))
+          : 'Sin plan escrito para hoy. El bot lo reescribe los domingos — pídeselo y aparece aquí.'}</div>
+      </div>
+      <div class="hoy-gate">
+        <div class="hoy-motivo">${esc(cap(g.motivo))}.</div>
+        ${dosVeredictos
+          ? `<div class="hoy-accion"><b>Correr · ${esc((NIVEL[run.nivel] || NIVEL.vigilar)[1])}</b> — ${esc(run.accion)}</div>
+             <div class="hoy-accion"><b>Gimnasio · ${esc((NIVEL[g.nivel] || NIVEL.vigilar)[1])}</b> — ${esc(g.accion)}</div>`
+          : `<div class="hoy-accion">${esc(hoyCorre ? run.accion : g.accion)}</div>`}
+        ${(g.puertas_det || []).length ? `<details class="puertas"><summary>Las ${g.puertas_det.length} puertas, una a una</summary>
+          ${g.puertas_det.map(p => `<div class="puerta${p.abierta ? ' abierta' : ''}">
+            <span class="mk"></span><span class="nom">${esc(p.label)}</span>
+            <span class="val">${esc(p.valor)}</span><span class="reg">${esc(p.regla)}</span></div>`).join('')}
+        </details>` : ''}
+        <div class="hoy-chips">${(g.chips || []).map(c => `<span class="pill ${c.tone}"><span class="dot"></span>${esc(c.txt)}</span>`).join('')}</div>
+      </div>
+    </div>`;
+
+  // semana en curso (lunes → domingo del HOY del cliente)
+  const lunes = new Date(HOY_REAL); lunes.setDate(lunes.getDate() - dow);
+  const diasSemana = [];
+  for (let i = 0; i < 7; i++){
+    const d = new Date(lunes); d.setDate(d.getDate() + i);
+    diasSemana.push({iso: iso(d), idx: i, sess: DATA.calendar[iso(d)] || null, futuro: iso(d) > CORTE});
+  }
+  const nGym = diasSemana.filter(d => d.sess && d.sess.some(s => s.kind === 'gym')).length;
+  const nRun = diasSemana.filter(d => d.sess && d.sess.some(s => s.kind === 'running')).length;
+  const objetivo = DATA.objetivo_semanal_actual || {gym: 3, run: 3};
+  const gymObjetivo = objetivo.gym, runObjetivo = objetivo.run;
+  const dGym = Array.from({length: gymObjetivo}, (_, i) => `<div class="disco ${i < nGym ? 'hecho gym' : 'pend'}"><span class="dl">${i < nGym ? 'GYM' : ''}</span></div>`).join('');
+  const dRun = Array.from({length: runObjetivo}, (_, i) => `<div class="disco ${i < nRun ? 'hecho run' : 'pend'}"><span class="dl">${i < nRun ? 'RUN' : ''}</span></div>`).join('');
+  $('#discos').innerHTML = `<div class="disco-group">${dGym}</div><div class="disco-sep"></div><div class="disco-group">${dRun}</div>`;
+  $('#semanaDiana').textContent = `${gymObjetivo} gym + ${runObjetivo} running: objetivo de esta semana`;
+  const quedan = 6 - dow;
+  const ausSem = ausenciaSemana(iso(lunes));
+  const diasFuera = ausSem ? diasSemana.filter(d => ausenciaEn(d.iso)).length : 0;
+  const tercero = DESFASE >= 2
+    ? `<div class="n" style="color:var(--ink2)"><small>semana sin datos (corte: ${fdate(CORTE)})</small></div>`
+    : ausSem
+    ? `<div class="n" style="color:var(--ink2)">${diasFuera}<small> día${diasFuera === 1 ? '' : 's'} de viaje</small></div>`
+    : `<div class="n" style="color:var(--ink2)">${quedan}<small> día${quedan === 1 ? '' : 's'} por delante</small></div>`;
+  $('#semanaNums').innerHTML =
+    `<div class="n">${nGym}<small>/${gymObjetivo} gym</small></div><div class="n">${nRun}<small>/${runObjetivo} running</small></div>` + tercero;
+  // una semana de viaje no se mide con la diana semanal: decirlo, para que los discos vacíos no
+  // se lean como un incumplimiento
+  $('#semanaNota').innerHTML = ausSem
+    ? `<div class="semana-aviso">Semana de <b>${esc(ausSem.etiqueta)}</b>: no se juzga con la diana semanal ni cuenta como incumplida. Lo que hagas estos días es extra.</div>`
+    : '';
+  const plan = DATA.plan_semana && DATA.plan_semana.dias ? DATA.plan_semana.dias : {};
+  // misma lectura que el titular (planTitulo), en corto para la tira de días
+  const planShort = t => {
+    if (!t) return '';
+    const CORTO = {'Descanso': 'DESC', 'Upper A': 'UP A', 'Upper B': 'UP B', 'Lower A': 'LW A', 'Lower B': 'LW B',
+      'Lower': 'LOWER', 'Tirada larga': 'LARGA', 'Series': 'SERIES', 'Calidad': 'CALID', 'Rodaje Z2': 'Z2', 'Test 10K': 'TEST'};
+    const tt = planTitulo(t);
+    return CORTO[tt] || (tt.includes('+') ? 'DOBLE' : tt.slice(0, 5).toUpperCase());
+  };
+  $('#semanaDias').innerHTML = diasSemana.map(d => {
+    const s0 = d.sess && d.sess[0];
+    const p = plan[d.iso];
+    const c0 = s0 ? catSesion(s0) : null;
+    const bg = s0 ? `style="background:${SESCOL[c0] || 'var(--otro)'}; border-color:transparent${c0 === 'otro' ? '; color:#1a1a19' : ''}"` : '';
+    let lbl = s0 ? (s0.kind === 'gym' ? esc((s0.name || '').replace('desconocido', 'GYM').slice(0, 6)) : s0.kind === 'running' ? 'RUN' : '·') : '';
+    let extra = '';
+    if (!s0 && p && p.plan){ lbl = `<span style="color:var(--muted)">${esc(planShort(p.plan))}</span>`; extra = ' plan'; }
+    const title = esc(d.iso) + (p && p.plan ? ' · plan: ' + esc(p.plan) : '') + (s0 ? ' · hecho' : '');
+    return `<div class="dia-slot ${d.idx === dow && DESFASE < 2 ? 'today' : ''}"><div class="dd">${DIA[d.idx]}</div><div class="db ${d.futuro || (!s0 && p) ? 'futuro' : ''}${extra}" ${bg} title="${title}">${lbl}</div></div>`;
+  }).join('');
+  // lista del plan bajo los días (solo si el bot ha escrito plan_semana.json)
+  const planList = document.getElementById('planList');
+  if (DATA.plan_semana && Object.keys(plan).length){
+    const rows = diasSemana.map(d => {
+      const p = plan[d.iso]; if (!p || !p.plan) return '';
+      const done = d.sess ? ' ✓' : (p.estado === 'saltado' ? ' ✗' : '');
+      const hoyMark = d.idx === dow && DESFASE < 2 ? ' <span style="color:var(--accent-ink)">← hoy</span>' : '';
+      return `<div style="display:flex; gap:10px; padding:3px 0; font-size:13.5px"><span style="flex:none; width:20px; color:var(--muted); font:600 11px/1.6 'Barlow Condensed',sans-serif">${DIA[d.idx]}</span><span style="color:var(--ink2)">${esc(sinFase(p.plan))}<b>${done}</b>${hoyMark}</span></div>`;
+    }).join('');
+    planList.innerHTML = rows ? `<div style="margin-top:10px; border-top:1px solid var(--hairline); padding-top:8px">${rows}
+      <p class="fact" style="margin:6px 0 0">Plan del bot (${esc(DATA.plan_semana.nota || 'se actualiza cuando le reportas')}).</p></div>` : '';
+  } else if (planList){
+    planList.innerHTML = '';
+  }
+
+  renderCamino();
+  renderUltimas();
+
+  // vitales con sparkline
+  const sueno14 = rec.slice(-21).map(r => ({x: r.date, y: r.sueno}));
+  const fc14 = rec.slice(-21).map(r => ({x: r.date, y: r.fc}));
+  const pesoSerie = casaMed.map(m => ({x: m.fecha, y: +m.peso_kg}));
+  const lastSueno = [...rec].reverse().find(r => r.sueno != null);
+  const lastFC = [...rec].reverse().find(r => r.fc != null);
+  const lastPeso = casaMed[casaMed.length - 1];
+  const prevPeso = casaMed[casaMed.length - 2];
+  const dPeso = lastPeso && prevPeso ? (+lastPeso.peso_kg - +prevPeso.peso_kg) : null;
+  const prPend = DATA.prs_sin_registrar[0];
+  // running de la semana contra lo que el bot dejó previsto en plan_semana.json
+  const sa = PM && PM.semana_actual;
+  const kmSem = sa && sa.km != null ? sa.km : 0;
+  // energía: solo cuenta si es de los últimos 7 días (mismo criterio que el gate)
+  const eUlt = (DATA.energia || []).slice(-1)[0];
+  const eEdad = eUlt ? haceDias(eUlt.fecha, HOY_ISO) : null;
+  const ePuerta = (DATA.gate.puertas_det || []).find(p => p.label === 'Energía');
+  const dTxt = dPeso == null ? 'primer dato' : (dPeso === 0 ? 'plano vs anterior' : (dPeso > 0 ? '+' : '') + fmt2.format(dPeso) + ' kg vs anterior');
+  // contra la curva guía (veredicto de skills/pesaje-semanal/scripts/curva.py)
+  const cvU = DATA.curva_peso && DATA.curva_peso.estado && DATA.curva_peso.estado.ultimo;
+  const curvaTxt = cvU && lastPeso && cvU.fecha === lastPeso.fecha
+    ? `${cvU.desv > 0 ? '+' : ''}${fmt2.format(cvU.desv)} kg vs curva guía (${fmt2.format(cvU.guia)})` : '';
+  const vit = [
+    {l: 'Sueño', v: lastSueno ? fmt2.format(lastSueno.sueno) + '<small> h</small>' : '—',
+     c: lastSueno ? `${fdate(lastSueno.date)} · media 4d ${fmt2.format(DATA.gate.sueno_media4)} h` : 'sin datos', spark: sueno14, col: 'var(--s-magenta)'},
+    {l: 'FC en reposo', v: lastFC ? fmt.format(lastFC.fc) + '<small> lpm</small>' : '—',
+     c: lastFC ? `${fdate(lastFC.date)} · media 14d ${fmt2.format(DATA.gate.fc_media14)}` : 'sin datos', spark: fc14, col: 'var(--s-blue)'},
+    {l: 'Peso (casa)', v: lastPeso ? fmt2.format(+lastPeso.peso_kg) + '<small> kg</small>' : '—',
+     c: lastPeso ? `${fdate(lastPeso.fecha)} · ${curvaTxt || dTxt} · próximo: viernes` : 'sin datos', spark: pesoSerie, col: 'var(--s-blue)'},
+    // salidas hechas contra previstas: los rodajes van en minutos y la larga en km, así que la
+    // medida común de la semana es cuántas salidas llevas, con los km hechos como contexto
+    ...(sa ? [(() => {
+      const pr = (PM && PM.plan_runs) || [];
+      const hechas = sa.n_runs || 0;
+      const rod = pr.filter(r => !r.larga), lar = pr.find(r => r.larga);
+      const minTxt = rod.length && rod[0].min ? `${rod.length} rodaje${rod.length > 1 ? 's' : ''} de ${rod[0].min} min` : '';
+      return {l: 'Running · esta semana', v: `${hechas}<small> de ${pr.length || '—'} salidas</small>`,
+        c: `${fmt.format(kmSem)} km hechos` + (minTxt || lar ? ` · previsto: ${[minTxt, lar ? `larga de ${lar.km != null ? fmt.format(lar.km) + ' km' : '—'}` : ''].filter(Boolean).join(' + ')}` : ''),
+        barra: pr.length ? Math.min(100, hechas / pr.length * 100) : null, spark: null};
+    })()] : []),
+    {l: 'Energía', v: eUlt && eEdad <= 7 ? eUlt.valor + '<small>/5</small>' : '—',
+     c: eUlt && eEdad <= 7 ? `${fdate(eUlt.fecha)} · ${ePuerta && ePuerta.abierta ? 'puerta abierta' : 'bien'}`
+       : `sin dato reciente${eUlt ? ` (el último, ${fdate(eUlt.fecha)})` : ''} · se pide el domingo`, spark: null},
+    vitalPasos(),
+  ];
+  $('#vitales').innerHTML = vit.map((t, i) =>
+    `<div class="vital"><div class="label">${t.l}</div><div class="value">${t.v}</div><div class="ctx">${t.c}</div>${t.barra != null ? `<div class="barra"><span style="width:${t.barra.toFixed(0)}%"></span></div>` : ''}${t.spark ? `<svg class="spark" id="spk${i}"></svg>` : ''}</div>`).join('');
+  vit.forEach((t, i) => { if (t.spark) sparkline(document.getElementById('spk' + i), t.spark, t.col); });
+  renderDatoDia();
+
+  // avisos: los estructurales vienen de DATA; los dependientes de la fecha se calculan aquí
+  const LINK = ' <a href="#bot" style="white-space:nowrap">Ver auditoría →</a>';
+  const avisos = [];
+  if (prPend) avisos.push({sev: 'warn', t: `<b>PR sin registrar:</b> ${esc(prPend.ejercicio)} a ${fmt2.format(prPend.valor)} (${fdate(prPend.date)}) bate el ${fmt2.format(prPend.previo_csv)} de prs.csv.${LINK}`});
+  (DATA.avisos || []).forEach(a => avisos.push({sev: a.sev, t: a.txt + LINK}));
+  const vier = new Date(lunes); vier.setDate(vier.getDate() + 4);
+  const vierISO = iso(vier) <= HOY_ISO ? iso(vier) : iso(new Date(vier.getTime() - 7 * 86400000));
+  if (vierISO <= CORTE && !DATA.mediciones.some(m => m.fecha === vierISO)){
+    avisos.push({sev: 'info', t: `<b>Pesaje pendiente:</b> el viernes ${fdate(vierISO)} no hay pesaje apuntado en mediciones.csv.`});
+  }
+  // por gravedad, no por orden de construcción: un crit no puede quedar bajo un warn ni caerse del corte
+  const SEV = {crit: 0, warn: 1, info: 2};
+  avisos.sort((a, b) => (SEV[a.sev] ?? 9) - (SEV[b.sev] ?? 9));
+  const resto = avisos.length - 3;
+  $('#avisos').innerHTML = avisos.slice(0, 3).map(a => `<div class="aviso ${a.sev}">${a.t}</div>`).join('')
+    + (resto > 0 ? `<p class="fact" style="margin:6px 0 0">y ${resto} aviso${resto === 1 ? '' : 's'} más de menor gravedad</p>` : '');
+}
+
+/* ================================================================
+   PLAN DE CARRERA — piezas compartidas
+   Todo sale de DATA.plan_carrera, que build_data.py lee de data/plan_carrera.json (la copia legible
+   por máquina del plan que vive en planes/). Aquí no se escribe ni una fecha. Sin plan de
+   carrera, PM es null y las tarjetas que dependen de él se esconden.
+================================================================ */
+const PM = DATA.plan_carrera || null;
+// inicio del plan (o del registro, si no hay plan): desde aquí cuentan «Curiosos» y la eficiencia
+const INI_PLAN = (PM && ((PM.hitos.find(h => h.tipo === 'inicio') || {}).fecha || (PM.fases[0] || {}).s))
+  || DATA.periodo.desde;
+// techo de los perfiles: la distancia de la carrera o la larga más larga del plan, lo que sea más
+function kmTecho(){
+  const ks = PM.semanas.map(w => kmPerfil(w) || 0).concat((PM.semanas.map(w => w.larga_hecha || 0)));
+  return Math.max(PM.carrera.km || 0, ...ks) * 1.05;
+}
+const FASE_COL = {habito: 'var(--s-yellow)', base: 'var(--s-green)', construccion: 'var(--s-blue)',
+  especifica: 'var(--s-orange)', taper: 'var(--s-magenta)'};
+const faseDe = id => (PM && PM.fases.find(f => f.id === id)) || null;
+const diasHasta = s => Math.round((d2t(s) - d2t(HOY_ISO)) / 86400000);
+const domingoDe = lunes => iso(new Date(d2t(lunes) + 6 * 86400000));
+function ritmoTxt(m){
+  if (m == null || !isFinite(m)) return '—';
+  let mm = Math.floor(m), ss = Math.round((m - mm) * 60);
+  if (ss === 60){ mm += 1; ss = 0; }
+  return `${mm}:${String(ss).padStart(2, '0')}`;
+}
+function semanaTxt(w){
+  const f = faseDe(w.fase);
+  if (!f) return '';
+  return w.sem ? `${f.corto} ${w.sem}/${w.de}` : f.corto;
+}
+function tipoSemanaTxt(w){
+  return {descarga: 'descarga', test: 'semana de test', reina: 'la larga reina', taper: 'taper', carrera: 'semana de carrera'}[w.tipo] || '';
+}
+// km que representa cada semana en el perfil: la larga prevista, y en las de test el propio 10K
+const kmPerfil = w => w.larga_km != null ? w.larga_km : (w.tipo === 'test' ? 10 : null);
+
+/* ---------- HOY: «Camino a la carrera» ----------
+   Un perfil de etapa: la silueta es la escalera de la tirada larga (de los primeros km a la
+   distancia de la carrera), debajo las fases y encima los banderines de los hitos. Lo andado va
+   relleno; lo que falta, en gris. */
+function renderCamino(){
+  const card = $('#camino');
+  if (!PM || !PM.semanas.length){ card.style.display = 'none'; return; }
+  const car = PM.carrera, sa = PM.semana_actual;
+  const diaCar = DIA_LARGO[(new Date(car.fecha + 'T12:00:00').getDay() + 6) % 7];
+  $('#caminoNote').textContent = [(car.nombre || 'Carrera').split('·')[0].trim(), `${diaCar} ${fdate(car.fecha)}`, car.objetivo]
+    .filter(Boolean).join(' · ');
+
+  const cuentas = [];
+  if (sa){
+    const dom = domingoDe(sa.lunes);
+    const hecha = sa.larga_hecha != null && sa.larga_km != null && sa.larga_hecha >= sa.larga_km * 0.9 && sa.larga_fecha >= iso(new Date(d2t(dom) - 86400000));
+    cuentas.push(sa.tipo === 'test'
+      ? {l: 'Esta semana', v: 'Test 10K', s: 'en lugar de la larga'}
+      : {l: 'Larga del domingo', v: sa.larga_km != null ? `${fmt.format(sa.larga_km)} km` : '—',
+         s: hecha ? `hecha: ${fmt2.format(sa.larga_hecha)} km ✓` : `${fdate(dom)}${tipoSemanaTxt(sa) ? ' · ' + tipoSemanaTxt(sa) : ''}`});
+  }
+  const test = PM.hitos.find(h => h.tipo === 'test' && h.fecha >= HOY_ISO);
+  // lo que decide el test va en la cuenta; el detalle entero, en el tooltip del banderín
+  if (test) cuentas.push({l: test.corto, v: `${diasHasta(test.fecha)} días`, s: `${fdate(test.fecha)} · ${(test.detalle || '').split('·').pop().trim()}`});
+  const dC = diasHasta(car.fecha);
+  cuentas.push({l: 'Carrera', v: dC > 0 ? `${dC} días` : dC === 0 ? '¡HOY!' : 'hecha', s: `${fdate(car.fecha)} · ${Math.max(0, Math.ceil(dC / 7))} semanas`});
+  $('#cuentas').innerHTML = cuentas.map(c =>
+    `<div class="cuenta"><div class="cl">${esc(c.l)}</div><div class="cv">${esc(c.v)}</div><div class="cs">${esc(c.s)}</div></div>`).join('');
+
+  caminoTrack($('#caminoTrack'), {});
+  $('#caminoLeyenda').innerHTML = [
+    ['<span class="sw" style="background:color-mix(in srgb, var(--run) 45%, var(--card))"></span>', 'lo andado'],
+    ['<span class="sw" style="background:var(--run); border-radius:50%"></span>', 'larga hecha'],
+    ['<span class="sw" style="background:color-mix(in srgb, var(--muted) 30%, var(--card))"></span>', 'larga prevista'],
+    ['<span class="sw" style="background:var(--s-aqua); height:4px"></span>', 'semana de descarga'],
+    ['<span class="sw" style="background:var(--muted); border-radius:50%; width:7px; height:7px"></span>', 'diet break, revisiones… (tócalo)'],
+  ].map(([s, l]) => `<span class="li">${s}${l}</span>`).join('');
+
+  // la metáfora: si los días del plan fueran los km de la carrera, ¿por qué km vas?
+  const ini = INI_PLAN;
+  const frac = Math.min(1, Math.max(0, (d2t(HOY_ISO) - d2t(ini)) / (d2t(car.fecha) - d2t(ini))));
+  $('#caminoKm').innerHTML = frac >= 1 ? 'Plan terminado.'
+    : `Si el plan entero fuera la carrera, vas por el <b>km ${fmt.format(frac * car.km)}</b> de ${fmt.format(car.km)}: ` +
+      (frac < 0.35 ? 'la salida, donde se gana la carrera sin correr rápido.' : frac < 0.7 ? 'la mitad, donde se construye.' : 'el tramo final: aquí se afina, no se inventa.');
+}
+
+function caminoTrack(container, cfg){
+  responsive(container, caminoTrack, cfg);
+  container.innerHTML = '';
+  const W = Math.max(300, Math.min(1100, container.clientWidth || 800));
+  const movil = W < 520;
+  const H = 168, padL = 4, padR = 4;
+  const yPinA = 12, yPinB = 26;            // dos alturas de banderín para que no se pisen
+  const profTop = 38, profBot = 112;       // el perfil
+  const bandY = 118, bandH = 13;           // las fases
+  const sv = svg('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': 'Camino a la carrera: escalera de la tirada larga por semana, fases e hitos hasta la carrera'});
+  container.appendChild(sv);
+  const tip = makeTip(container);
+  const sem = PM.semanas;
+  const t0 = d2t(sem[0].lunes), t1 = d2t(domingoDe(sem[sem.length - 1].lunes));
+  const X = s => padL + (d2t(s) - t0) / (t1 - t0) * (W - padL - padR);
+  const kmMax = kmTecho();
+  const Yk = k => profBot - (k / kmMax) * (profBot - profTop);
+  const hoyX = X(HOY_ISO);
+
+  // defs: recorte para pintar lo andado (hasta hoy) con otro relleno
+  const defs = svg('defs');
+  const clip = svg('clipPath', {id: 'andado'});
+  clip.appendChild(svg('rect', {x: 0, y: 0, width: Math.max(0, hoyX), height: H}));
+  defs.appendChild(clip); sv.appendChild(defs);
+
+  // silueta en escalones: cada semana es un tramo plano a la altura de su larga
+  let d = `M${X(sem[0].lunes)},${profBot}`;
+  sem.forEach(w => {
+    const k = kmPerfil(w);
+    const y = k == null ? profBot - 1 : Yk(k);
+    d += ` L${X(w.lunes)},${y} L${X(domingoDe(w.lunes)) + (W - padL - padR) / sem.length / 7},${y}`;
+  });
+  d += ` L${X(domingoDe(sem[sem.length - 1].lunes))},${profBot} Z`;
+  sv.appendChild(svg('path', {d, style: 'fill:color-mix(in srgb, var(--muted) 16%, transparent)'}));
+  const andado = svg('path', {d, 'clip-path': 'url(#andado)', style: 'fill:color-mix(in srgb, var(--run) 30%, transparent)'});
+  sv.appendChild(andado);
+  // borde de la silueta: sólido lo andado, discontinuo lo que falta
+  let top = '';
+  sem.forEach((w, i) => {
+    const k = kmPerfil(w); const y = k == null ? profBot - 1 : Yk(k);
+    top += `${i ? ' L' : 'M'}${X(w.lunes)},${y} L${X(domingoDe(w.lunes)) + (W - padL - padR) / sem.length / 7},${y}`;
+  });
+  sv.appendChild(svg('path', {d: top, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'}));
+  sv.appendChild(svg('path', {d: top, fill: 'none', stroke: 'var(--run)', 'stroke-width': 2, 'clip-path': 'url(#andado)'}));
+
+  // lo hecho de verdad: la larga de cada semana pasada, como punto
+  sem.filter(w => w.larga_hecha != null && (w.pasada || w.en_curso)).forEach(w => {
+    const cx = X(w.larga_fecha);
+    sv.appendChild(svg('circle', {cx, cy: Yk(Math.min(w.larga_hecha, kmMax)), r: movil ? 2.6 : 3.2, fill: 'var(--run)', stroke: 'var(--card)', 'stroke-width': 1.2}));
+  });
+
+  // etiquetas de altura en los picos que importan (sin llenar la silueta de números)
+  const picos = [];
+  const cumbre = sem.filter(w => w.tipo === 'reina')[0];
+  const meta = sem[sem.length - 1];
+  // en el móvil no caben cifras en la silueta: las dan las cuentas de arriba y el tooltip
+  if (!movil && cumbre) picos.push(cumbre);
+  const sig = PM.semana_siguiente;
+  if (!movil && sig && sig.larga_km != null) picos.push(sem.find(w => w.lunes === sig.lunes) || sig);
+  void meta;
+  picos.forEach(w => {
+    const k = kmPerfil(w); if (k == null) return;
+    const tx = svg('text', {x: Math.min(W - padR - 2, X(w.lunes) + 2), y: Yk(k) - 4, 'text-anchor': w === meta ? 'end' : 'start', fill: 'var(--ink2)', 'font-size': 10.5, 'font-weight': 600});
+    tx.textContent = `${fmt.format(k)} km`; sv.appendChild(tx);
+  });
+
+  // fases
+  PM.fases.forEach(f => {
+    const x0 = Math.max(padL, X(f.s)), x1 = X(f.e_plan) + (W - padL - padR) / sem.length / 7;
+    const pasada = f.e_plan < HOY_ISO, actual = f.s <= HOY_ISO && HOY_ISO <= f.e_plan;
+    sv.appendChild(svg('rect', {x: x0, y: bandY, width: Math.max(1, x1 - x0 - 1.5), height: bandH, rx: 3,
+      style: `fill:color-mix(in srgb, ${FASE_COL[f.id] || 'var(--muted)'} ${actual ? 55 : pasada ? 30 : 20}%, var(--card))`}));
+    const ancho = x1 - x0;
+    // el nombre entero o nada: «ESPE.» o «HÁBI.» no ayudan a nadie
+    const txt = f.corto.length * 6.4 + 10 <= ancho ? f.corto : '';
+    if (txt){
+      const tx = svg('text', {x: x0 + 5, y: bandY + 9.8, fill: 'var(--ink)', 'font-size': 9.5, 'font-weight': actual ? 700 : 600});
+      tx.textContent = txt.toUpperCase(); sv.appendChild(tx);
+    }
+  });
+  // descargas: muescas claras sobre la banda
+  sem.filter(w => w.tipo === 'descarga').forEach(w => {
+    sv.appendChild(svg('rect', {x: X(w.lunes), y: bandY, width: Math.max(2, (W - padL - padR) / sem.length - 1.5), height: 3, rx: 1, fill: 'var(--s-aqua)'}));
+  });
+
+  // meses
+  const m0 = new Date(sem[0].lunes + 'T12:00:00'); m0.setDate(1); m0.setMonth(m0.getMonth() + 1);
+  for (const dm = new Date(m0); dm.getTime() <= t1; dm.setMonth(dm.getMonth() + 1)){
+    const x = X(iso(dm));
+    sv.appendChild(svg('line', {x1: x, x2: x, y1: bandY + bandH + 2, y2: bandY + bandH + 6, stroke: 'var(--axis)'}));
+    const tx = svg('text', {x: x + 2, y: bandY + bandH + 16, fill: 'var(--muted)', 'font-size': 10.5});
+    tx.textContent = MES[dm.getMonth()]; sv.appendChild(tx);
+  }
+
+  // banderines: tests, la reina y la meta con nombre; el resto, un punto pequeño con tooltip.
+  // Cada nombre prueba 4 sitios (fila de arriba/abajo, a la derecha/izquierda del mástil) y se
+  // queda con el primero que no pisa a otro ni se sale: en el móvil Test 2, Reina y Meta caen juntos.
+  const conNombre = new Set(['test', 'reina', 'carrera']);
+  const pins = [], cajas = [];
+  const anchoTxt = s => s.length * 6.7 + 4;
+  const choca = (r, a, b) => cajas.some(c => c.r === r && a < c.b && b > c.a);
+  // de derecha a izquierda: la meta, pegada al borde, es la que menos sitio tiene y elige primero
+  PM.hitos.filter(h => h.tipo !== 'inicio').slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1).forEach(h => {
+    const x = X(h.fecha);
+    const nombre = conNombre.has(h.tipo);
+    const pasado = h.fecha < HOY_ISO;
+    const col = h.tipo === 'carrera' ? 'var(--ink)' : h.tipo === 'test' ? 'var(--s-orange)' : h.tipo === 'reina' ? 'var(--s-blue)' : 'var(--muted)';
+    pins.push({x, h});
+    if (!nombre){
+      sv.appendChild(svg('line', {x1: x, x2: x, y1: profTop - 2, y2: profTop + 9, stroke: col, 'stroke-width': 1, opacity: pasado ? 0.35 : 0.55}));
+      sv.appendChild(svg('circle', {cx: x, cy: profTop - 2, r: 2.6, fill: col}));
+      return;
+    }
+    const txt = h.tipo === 'carrera' ? (movil ? h.corto : `${h.corto} · ${fmt.format(PM.carrera.km)} km`) : h.corto;
+    const w = anchoTxt(txt);
+    const huecoIzq = h.tipo === 'carrera' ? 14 : 3, huecoDer = 10;
+    const opciones = [];
+    for (const r of [yPinA, yPinB]){
+      if (h.tipo !== 'carrera') opciones.push({r, lado: 'der', a: x + huecoDer, b: x + huecoDer + w});
+      opciones.push({r, lado: 'izq', a: x - huecoIzq - w, b: x - huecoIzq});
+    }
+    const sitio = opciones.find(o => o.a >= padL && o.b <= W - padR && !choca(o.r, o.a - 6, o.b + 6))
+      || opciones.find(o => o.a >= padL && o.b <= W - padR) || opciones[0];
+    cajas.push({r: sitio.r, a: sitio.a, b: sitio.b});
+    const yl = sitio.r;
+    sv.appendChild(svg('line', {x1: x, x2: x, y1: yl + 3, y2: profBot, stroke: col, 'stroke-width': 1, opacity: pasado ? 0.35 : 0.7}));
+    if (h.tipo === 'carrera'){
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++)
+        sv.appendChild(svg('rect', {x: x - 11 + i * 3.6, y: yl - 7 + j * 3.6, width: 3.6, height: 3.6, fill: (i + j) % 2 ? 'var(--card)' : 'var(--ink)'}));
+    } else {
+      sv.appendChild(svg('path', {d: `M${x},${yl - 8} L${x + 8},${yl - 5} L${x},${yl - 2} Z`, fill: col, opacity: pasado ? 0.5 : 1}));
+    }
+    const tx = svg('text', {x: sitio.lado === 'der' ? sitio.a : sitio.b, y: yl + (h.tipo === 'carrera' ? 2 : -1),
+      'text-anchor': sitio.lado === 'der' ? 'start' : 'end', fill: 'var(--ink)', 'font-size': 11, 'font-weight': h.tipo === 'carrera' ? 700 : 600});
+    tx.textContent = txt; sv.appendChild(tx);
+  });
+
+  // hoy
+  sv.appendChild(svg('line', {x1: hoyX, x2: hoyX, y1: profTop - 4, y2: bandY + bandH, stroke: 'var(--accent)', 'stroke-width': 1.6}));
+  const saHoy = PM.semana_actual;
+  const yHoy = saHoy && kmPerfil(saHoy) != null ? Yk(kmPerfil(saHoy)) : profBot;
+  sv.appendChild(svg('circle', {cx: hoyX, cy: yHoy, r: 5, fill: 'var(--accent)', stroke: 'var(--card)', 'stroke-width': 2}));
+  const th = svg('text', {x: hoyX + (hoyX > W * 0.8 ? -6 : 6), y: profTop + 2, 'text-anchor': hoyX > W * 0.8 ? 'end' : 'start', fill: 'var(--accent-ink)', 'font-size': 11, 'font-weight': 700});
+  th.textContent = 'hoy'; sv.appendChild(th);
+
+  // tooltip por semana (y por hito si estás encima de uno)
+  const hit = svg('rect', {x: padL, y: 0, width: W - padL - padR, height: H, fill: 'transparent'});
+  sv.appendChild(hit);
+  const show = ev => {
+    const r = sv.getBoundingClientRect();
+    const mx = (ev.clientX - r.left) * W / r.width;
+    const pin = pins.find(p => Math.abs(p.x - mx) < 5);
+    const w = sem.find(w => mx >= X(w.lunes) && mx < X(domingoDe(w.lunes)) + (W - padL - padR) / sem.length / 7) || null;
+    let html = '';
+    if (pin) html += `<b>${esc(pin.h.titulo)}</b>${pin.h.detalle ? `<br>${esc(pin.h.detalle)}` : ''}<div class="tt-date">${fdate(pin.h.fecha)}</div>`;
+    else if (w){
+      const k = kmPerfil(w);
+      html += `<b>${esc(semanaTxt(w))}</b>${tipoSemanaTxt(w) ? ' · ' + esc(tipoSemanaTxt(w)) : ''}` +
+        (w.tipo === 'test' ? '<br>test cronometrado en lugar de la larga'
+          : w.tipo === 'habito' ? '<br>carreras suaves, sin larga'
+          : `<br>larga prevista: <b>${fmt.format(k)} km</b>`) +
+        (w.rodaje_min ? ` · rodajes de ${w.rodaje_min} min` : '') +
+        (w.larga_hecha != null ? `<br>hecha: ${fmt2.format(w.larga_hecha)} km (${fdate(w.larga_fecha)})` : '') +
+        (w.km != null ? ` · semana: ${fmt.format(w.km)} km` : '') +
+        (w.nota ? `<br><span style="opacity:.8">${esc(w.nota)}</span>` : '') +
+        `<div class="tt-date">semana del ${fdate(w.lunes)}</div>`;
+    }
+    if (!html){ tip.hide(); return; }
+    tip.show(html, (ev.clientX - r.left), Math.min(r.height * 0.5, ev.clientY - r.top));
+  };
+  hit.addEventListener('pointermove', show);
+  hit.addEventListener('pointerdown', show);
+  hit.addEventListener('pointerleave', () => tip.hide());
+}
+
+/* ---------- HOY: últimas sesiones (una carrera y un gym, con el mismo peso) ---------- */
+// franja de pulso: dónde cayó la FC media contra la zona fácil del plan (config.json → running)
+function zonaFC(fc){
+  const [zLo, zHi] = ZONA_FACIL, tope = TOPE_FACIL;
+  const lo = Math.min(zLo, fc) - 15, hi = Math.max(tope, fc) + 25, W = 220, H = 26;
+  const X = v => (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * W;
+  const dentro = fc >= zLo && fc <= tope;
+  return `<svg class="zona" viewBox="0 0 ${W} ${H}" role="img" aria-label="FC media ${fmt.format(fc)} lpm frente a la zona fácil ${zLo}-${zHi}">
+    <rect x="0" y="9" width="${W}" height="6" rx="3" fill="var(--card2)" stroke="var(--hairline2)"/>
+    <rect x="${X(zLo)}" y="9" width="${X(zHi) - X(zLo)}" height="6" fill="color-mix(in srgb, var(--run) 45%, transparent)"/>
+    <line x1="${X(tope)}" x2="${X(tope)}" y1="5" y2="19" stroke="var(--ink2)" stroke-width="1.2"/>
+    <circle cx="${X(fc)}" cy="12" r="5.5" fill="${dentro ? 'var(--run)' : 'var(--serious)'}" stroke="var(--card)" stroke-width="2"/>
+    <text x="${X(zLo)}" y="26" font-size="9" fill="var(--muted)">${zLo}</text>
+    <text x="${X(tope) + 2}" y="26" font-size="9" fill="var(--muted)">${tope} tope</text>
+  </svg>`;
+}
+function renderUltimas(){
+  const runs = DATA.runs.filter(r => r.km);
+  const r = runs[runs.length - 1];
+  let html = '';
+  if (r){
+    const fc = r.fc != null ? Math.round(r.fc) : null;
+    const zonaTxt = fc == null ? '' : fc <= TOPE_FACIL ? 'en zona fácil' : `${fc - TOPE_FACIL} lpm por encima del tope`;
+    html += `<div class="ult-bloque">
+      <div class="ult-head"><span class="ult-tag run">Carrera</span><b>${esc(/outdoor run|rodaje/i.test(r.name) ? 'Rodaje' : planTitulo(r.name))}</b>
+        <span class="fact">${haceTxt(haceDias(r.date, HOY_ISO))} (${fdate(r.date)})</span></div>
+      <div class="ult-nums"><div><span class="un">${fmt2.format(r.km)}</span><small> km</small></div>
+        <div><span class="un">${esc(r.ritmo || '—')}</span><small> /km</small></div>
+        <div><span class="un">${fc ?? '—'}</span><small> lpm</small></div></div>
+      ${fc != null ? `<div class="ult-zona">${zonaFC(fc)}<span class="fact">${esc(zonaTxt)}${r.temp != null ? ` · ${fmt.format(r.temp)} °C` : ''}</span></div>` : ''}
+    </div>`;
+  }
+  const gymDates = Object.keys(DATA.calendar).filter(d => DATA.calendar[d].some(s => s.kind === 'gym')).sort();
+  const lastGym = gymDates[gymDates.length - 1];
+  if (lastGym){
+    const nombre = DATA.calendar[lastGym].filter(s => s.kind === 'gym').map(s => s.name).join(' + ');
+    const marcas = [];
+    for (const [n, e] of Object.entries(DATA.ejercicios)){
+      for (const p of e.puntos) if (p.date === lastGym){
+        // tal cual el cuaderno: mejor serie con su unidad original, no el total convertido
+        let txt;
+        if (e.modo === 'reps') txt = fmt.format(p.v) + ' reps';
+        else if (p.raw && p.raw.length) txt = fmt2.format(Math.max(...p.raw)) + ' ' + (p.unit || 'kg').replace('desconocido', 'kg');
+        else txt = fmt2.format(p.v) + ' kg';
+        marcas.push({n, txt});
+      }
+    }
+    html += `<div class="ult-bloque">
+      <div class="ult-head"><span class="ult-tag gym">Gym</span><b>${esc(nombre)}</b><span class="fact">${haceTxt(haceDias(lastGym, HOY_ISO))} (${fdate(lastGym)})</span></div>
+      ${marcas.length ? `<div class="marcas">${marcas.map(m => `<div class="marca"><span>${esc(m.n)}</span><span class="mv">${esc(m.txt)}</span></div>`).join('')}</div>`
+        : '<p class="caveat" style="margin:4px 0 0">Sin desglose de ejercicios apuntado.</p>'}
+      <p class="fact" style="margin:6px 0 0">Pesos tal cual se apuntaron (por lado / por mano / placa).</p>
+    </div>`;
+  }
+  $('#ultimaSesion').innerHTML = html || '<p class="caveat">Sin sesiones registradas.</p>';
+}
+
+/* ---------- ENTRENO: la tirada larga, semana a semana ---------- */
+function ladderChart(container, cfg){
+  responsive(container, ladderChart, cfg);
+  container.innerHTML = '';
+  const sem = PM.semanas;
+  const W = Math.max(300, Math.min(1100, container.clientWidth || 800));
+  const movil = W < 520;
+  const H = movil ? 230 : 260, padL = 30, padR = 8, padT = 22, padB = 30;
+  const sv = svg('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Tirada larga prevista y hecha por semana, hasta la carrera'});
+  container.appendChild(sv);
+  const tip = makeTip(container);
+  const car = PM.carrera;
+  const kmMax = kmTecho();
+  const Y = k => padT + (1 - k / kmMax) * (H - padT - padB);
+  const step = (W - padL - padR) / sem.length;
+  const bw = Math.max(4, Math.min(20, step - (movil ? 2 : 4)));
+  for (let v = 0; v <= kmMax; v += kmMax > 30 ? 10 : 5){
+    sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: v === 0 ? 'var(--axis)' : 'var(--grid)'}));
+    const tx = svg('text', {x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11}); tx.textContent = v; sv.appendChild(tx);
+  }
+  // la carrera: la línea a la que sube todo
+  sv.appendChild(svg('line', {x1: padL, x2: W - padR, y1: Y(car.km), y2: Y(car.km), stroke: 'var(--ink2)', 'stroke-dasharray': '2 3'}));
+  const tm = svg('text', {x: padL + 4, y: Y(car.km) - 5, fill: 'var(--ink2)', 'font-size': 10.5, 'font-weight': 600}); tm.textContent = `${fmt.format(car.km)} km · la carrera`; sv.appendChild(tm);
+
+  let lastMes = -1;
+  sem.forEach((w, i) => {
+    const x = padL + i * step + (step - bw) / 2;
+    const k = kmPerfil(w);
+    const futura = !w.pasada && !w.en_curso;
+    const faseCol = FASE_COL[w.fase] || 'var(--muted)';
+    if (k != null){
+      // prevista: columna hueca con el tono de su fase; descarga más clara
+      sv.appendChild(svg('rect', {x, y: Y(k), width: bw, height: Y(0) - Y(k), rx: 3,
+        style: `fill:color-mix(in srgb, ${faseCol} ${w.tipo === 'descarga' ? 10 : 18}%, transparent); stroke:color-mix(in srgb, ${faseCol} 55%, transparent)`,
+        'stroke-width': 1, 'stroke-dasharray': futura ? '3 2' : ''}));
+    }
+    if (w.larga_hecha != null){
+      const kh = Math.min(w.larga_hecha, kmMax);
+      sv.appendChild(svg('rect', {x: x + bw * 0.2, y: Y(kh), width: bw * 0.6, height: Y(0) - Y(kh), rx: 2, fill: 'var(--run)'}));
+    }
+    if (w.tipo === 'test'){
+      const fx = x + bw / 2, fy = Y(10);
+      sv.appendChild(svg('line', {x1: fx, x2: fx, y1: fy, y2: Y(0), stroke: 'var(--s-orange)', 'stroke-width': 1.5}));
+      sv.appendChild(svg('path', {d: `M${fx},${fy} L${fx + 8},${fy + 3} L${fx},${fy + 6} Z`, fill: 'var(--s-orange)'}));
+    }
+    if (w.en_curso) sv.appendChild(svg('rect', {x: x - 2.5, y: Y(car.km) + 4, width: bw + 5, height: Y(0) - Y(car.km) - 4, rx: 4, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'}));
+    const m = new Date(w.lunes + 'T12:00:00').getMonth();
+    if (m !== lastMes && new Date(w.lunes + 'T12:00:00').getDate() <= 7){
+      const tx = svg('text', {x: x + bw / 2, y: H - padB + 16, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 11});
+      tx.textContent = MES[m]; sv.appendChild(tx); lastMes = m;
+    }
+  });
+  // cifras solo donde ayudan: la próxima larga, la reina y la meta
+  const sig = PM.semana_siguiente;
+  const marcar = [sig && sem.find(w => w.lunes === sig.lunes), sem.find(w => w.tipo === 'reina'), sem[sem.length - 1]].filter(w => w && kmPerfil(w) != null);
+  marcar.forEach(w => {
+    const i = sem.indexOf(w), x = padL + i * step + step / 2;
+    const tx = svg('text', {x: Math.min(W - padR - 12, x), y: Y(kmPerfil(w)) - 5, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 11, 'font-weight': 700});
+    tx.textContent = fmt.format(kmPerfil(w)); sv.appendChild(tx);
+  });
+  const hit = svg('rect', {x: padL, y: padT, width: W - padL - padR, height: H - padT - padB, fill: 'transparent'});
+  sv.appendChild(hit);
+  const show = ev => {
+    const r = sv.getBoundingClientRect();
+    const i = Math.floor(((ev.clientX - r.left) * W / r.width - padL) / step);
+    const w = sem[i]; if (!w){ tip.hide(); return; }
+    const k = kmPerfil(w);
+    tip.show(`<b>${esc(semanaTxt(w))}</b>${tipoSemanaTxt(w) ? ' · ' + esc(tipoSemanaTxt(w)) : ''}` +
+      (w.tipo === 'test' ? '<br>test cronometrado en lugar de la larga' : w.tipo === 'habito' ? '<br>sin larga: carreras suaves' : `<br>prevista: <b>${fmt.format(k)} km</b>`) +
+      (w.rodaje_min ? `<br>rodajes: ${w.rodaje_min} min cada uno` : '') +
+      (w.larga_hecha != null ? `<br>hecha: <b>${fmt2.format(w.larga_hecha)} km</b> (${fdate(w.larga_fecha)})` : (w.pasada ? '<br>sin larga registrada' : '')) +
+      (w.nota ? `<br><span style="opacity:.8">${esc(w.nota)}</span>` : '') + `<div class="tt-date">semana del ${fdate(w.lunes)}</div>`,
+      ev.clientX - r.left, ev.clientY - r.top);
+  };
+  hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show);
+  hit.addEventListener('pointerleave', () => tip.hide());
+}
+function renderLadder(){
+  if (!PM){ $('#ladderCard').style.display = 'none'; return; }
+  const sem = PM.semanas;
+  const hechas = sem.filter(w => w.larga_hecha != null && (w.pasada || w.en_curso));
+  const maxHecha = hechas.length ? Math.max(...hechas.map(w => w.larga_hecha)) : null;
+  const sig = PM.semana_siguiente;
+  $('#ladderNote').textContent = 'columna = prevista (discontinua si falta) · barra verde = la más larga que hiciste esa semana';
+  const partes = [];
+  if (sig && sig.larga_km != null) partes.push(`Siguiente: larga de <b>${fmt.format(sig.larga_km)} km</b>${sig.rodaje_min ? ` y rodajes de <b>${sig.rodaje_min} min</b>` : ''} la semana del ${fdate(sig.lunes)} (${esc(semanaTxt(sig))}).`);
+  if (maxHecha != null) partes.push(`La más larga desde el ${fdate(INI_PLAN)}: <b>${fmt2.format(maxHecha)} km</b>.`);
+  partes.push('Regla del plan: la larga nunca sube más de ~1 km sobre la más larga hecha en las 3 semanas anteriores.');
+  $('#ladderResumen').innerHTML = partes.join(' ');
+  ladderChart($('#chartLadder'), {});
+}
+
+/* ---------- ENTRENO: ritmo a pulso de referencia (¿funciona la base?) ----------
+   Cada rodaje fácil llevado a un mismo pulso: ritmo × FC ÷ FC_REF. Así se comparan salidas con
+   pulsos distintos. Si con los meses este ritmo baja, la base está funcionando. Solo rodajes y
+   largas a pulso fácil (RANGO_FACIL): comparar un rodaje con unas series no dice nada. */
+function renderEficiencia(){
+  $('#efiCardNote').textContent = `ritmo de cada rodaje fácil llevado a ${FC_REF} pulsaciones`;
+  const faciles = DATA.runs.filter(r => r.date >= INI_PLAN && esFacil(r));
+  const host = $('#chartEfi');
+  if (faciles.length < 3){ host.innerHTML = '<p class="caveat">Aún no hay suficientes rodajes a pulso fácil con ritmo apuntado.</p>'; return; }
+  const pts = faciles.map(r => ({x: r.date, y: r.ritmo_num * r.fc / FC_REF, r}));
+  // tendencia: mediana de las últimas 5 salidas (resiste a un día de 34 °C)
+  const med = pts.map((p, i) => {
+    const v = pts.slice(Math.max(0, i - 4), i + 1).map(q => q.y).sort((a, b) => a - b);
+    return {x: p.x, y: v[Math.floor(v.length / 2)]};
+  });
+  lineChart(host, {
+    h: 240, aria: `Ritmo de los rodajes fáciles llevado a ${FC_REF} pulsaciones`, invert: true, yFmt: ritmoTxt, yPad: 0.25, padR: 64,
+    series: [
+      {name: 'salidas', color: 'var(--run)', dotsOnly: true, r: 4.5, endLabel: false,
+       points: pts.map(p => ({x: p.x, y: p.y,
+         tip: `<b>${ritmoTxt(p.y)}/km a ${FC_REF} lpm</b><br>real: ${esc(p.r.ritmo)}/km a ${Math.round(p.r.fc)} lpm · ${fmt2.format(p.r.km)} km` +
+              (p.r.temp != null ? `<br>${fmt.format(p.r.temp)} °C` : '') + `<div class="tt-date">${fdate(p.x)}</div>`}))},
+      {name: 'tendencia', color: 'var(--run)', dots: false, width: 2.5, endFmt: v => ritmoTxt(v) + '/km',
+       points: med.map(p => ({x: p.x, y: p.y, tip: `<b>${ritmoTxt(p.y)}/km</b> tendencia (mediana de 5)<div class="tt-date">${fdate(p.x)}</div>`}))},
+    ],
+  });
+  const ult = med[med.length - 1].y;
+  const calor = faciles.filter(r => r.temp != null && r.temp >= 28).length;
+  $('#efiNota').innerHTML = `Ahora, <b>${ritmoTxt(ult)}/km</b> a ${FC_REF} pulsaciones. ` +
+    `Arriba = más rápido. Si con las semanas la línea sube, la base funciona. El calor lo empeora` +
+    `${calor ? ` (${calor} de estas salidas pasaron de 28 °C)` : ''}: con el fresco debería mejorar sola. ` +
+    `<span class="fact">Cálculo: ritmo × FC media ÷ ${FC_REF}, solo rodajes y largas entre ${RANGO_FACIL[0]} y ${RANGO_FACIL[1]} lpm.</span>`;
+}
+
+/* ---------- CUERPO: cintura y energía ---------- */
+function renderCintura(){
+  const m = DATA.medidas || [];
+  const host = $('#chartCintura');
+  if (!m.length){ host.innerHTML = '<p class="caveat">Sin medidas todavía. Se toma el viernes con el pesaje.</p>'; $('#cinturaNum').innerHTML = ''; return; }
+  const u = m[m.length - 1];
+  const prev = m.length > 1 ? m[m.length - 2] : null;
+  $('#cinturaNum').innerHTML = `<span class="bignum">${fmt.format(u.cintura)}<small style="font-size:16px; color:var(--ink2)"> cm</small></span>
+    <span class="fact">${fdate(u.fecha)}${prev ? ` · ${u.cintura - prev.cintura > 0 ? '+' : ''}${fmt.format(u.cintura - prev.cintura)} cm vs ${fdate(prev.fecha)}` : ' · primera medida'}</span>`;
+  if (m.length < 2){
+    host.innerHTML = '<p class="caveat" style="margin:6px 0 0">Con una sola medida no hay tendencia: a partir del segundo viernes aparece la línea. Es el KPI nº 1 porque separa grasa de agua y músculo mejor que la báscula.</p>';
+    return;
+  }
+  lineChart(host, {h: 180, aria: 'Cintura en cm', series: [{name: 'cintura', color: 'var(--s-magenta)', endFmt: v => fmt.format(v) + ' cm',
+    points: m.map(p => ({x: p.fecha, y: p.cintura, tip: `<b>${fmt.format(p.cintura)} cm</b><div class="tt-date">${fdate(p.fecha)}</div>`}))}]});
+}
+function renderEnergia(){
+  const e = DATA.energia || [];
+  const host = $('#chartEnergia');
+  const D = (DATA.gate.puertas_det || []).find(p => p.label === 'Energía');
+  $('#energiaNota').innerHTML = D ? `${D.abierta ? '<span class="pill crit"><span class="dot"></span>puerta abierta</span> ' : ''}${esc(D.valor)}.` : '';
+  if (!e.length){ host.innerHTML = '<p class="caveat">Sin registros.</p>'; return; }
+  $('#energiaLeyenda').innerHTML = '';
+  lineChart(host, {
+    h: 180, aria: 'Energía subjetiva de 1 a 5', y0: 0, y1: 5, ticksN: 5,
+    targetLines: [{y: 2, label: '≤ 2 abre la puerta de energía', color: 'var(--serious)'}],
+    series: [
+      {name: 'semanal', color: 'var(--accent)', dotsOnly: true, r: 5, endLabel: false,
+       points: e.map(p => ({x: p.fecha, y: p.valor, tip: `<b>${p.valor}/5</b> · energía de la semana<div class="tt-date">${fdate(p.fecha)}</div>`}))},
+    ],
+  });
+}
+
+/* ================================================================
+   DATOS CURIOSOS
+   Todo se recalcula desde DATA en cada regeneración (y la regeneración puede saltar sola cuando
+   el bot escribe un dato nuevo: ver panel/README_PANEL.md). Ninguna cifra escrita a mano.
+   Las equivalencias («≈ 4 coches») son aproximadas y lo dicen.
+================================================================ */
+// La ruta a la que se llevan los km corridos: config.json → ruta_curiosos (paradas con su km
+// desde la salida). Sin ruta, la tarjeta se esconde.
+const RUTA = (() => {
+  const r = CFG.ruta_curiosos || {};
+  const paradas = (r.paradas || []).filter(p => Array.isArray(p) && p.length >= 2).sort((a, b) => a[1] - b[1]);
+  if (paradas.length < 2) return null;
+  return {nombre: r.nombre || 'la ruta', nota: r.nota || '', paradas, km: paradas[paradas.length - 1][1],
+          visibles: new Set(r.visibles && r.visibles.length ? r.visibles : paradas.map(p => p[0]))};
+})();
+function rutaDonde(km){
+  let pasado = RUTA.paradas[0], sig = null;
+  for (const p of RUTA.paradas){ if (p[1] <= km) pasado = p; else { sig = p; break; } }
+  return {pasado, sig};
+}
+const DIAS_SEM = ['los lunes', 'los martes', 'los miércoles', 'los jueves', 'los viernes', 'los sábados', 'los domingos'];
+
+function datosCuriosos(){
+  if (datosCuriosos._c) return datosCuriosos._c;
+  const ini = INI_PLAN;
+  const anio = CORTE.slice(0, 4);
+  const suma = (xs, f) => xs.reduce((a, x) => a + (f(x) || 0), 0);
+  const corre = DATA.runs.filter(r => r.km).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+  const prep = corre.filter(r => r.date >= ini);
+  const delAnio = corre.filter(r => r.date.startsWith(anio));
+  const act = (DATA.actividad || []).filter(a => a.date >= ini);
+  const recP = (DATA.recuperacion || []).filter(r => r.date >= ini);
+  const vol = DATA.volumen_gym || {};
+  const gymDias = Object.keys(DATA.calendar).filter(d => DATA.calendar[d].some(s => s.kind === 'gym'));
+  const horas = prep.map(r => r.hora).filter(Boolean).map(h => +h.slice(0, 2) * 60 + +h.slice(3));
+  const hOrd = horas.slice().sort((a, b) => a - b);
+  const conTemp = prep.filter(r => r.temp != null);
+  const porDia = [0, 0, 0, 0, 0, 0, 0];
+  prep.forEach(r => porDia[(new Date(r.date + 'T12:00:00').getDay() + 6) % 7]++);
+  const kmSemana = {};
+  prep.forEach(r => { const d = new Date(r.date + 'T12:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const l = iso(d); kmSemana[l] = (kmSemana[l] || 0) + r.km; });
+  const semTop = Object.entries(kmSemana).sort((a, b) => b[1] - a[1])[0] || null;
+  const faciles = prep.filter(esFacil);
+  const mejor145 = faciles.map(r => ({r, v: r.ritmo_num * r.fc / FC_REF})).sort((a, b) => a.v - b.v)[0] || null;
+  const dom = DATA.ejercicios['Dominadas'];
+  const repeticiones = Object.entries(DATA.ejercicios).filter(([n]) => !['Core', 'Otros'].includes(n))
+    .map(([n, e]) => [n, e.puntos.filter(p => p.date >= ini).length]).sort((a, b) => b[1] - a[1])[0] || null;
+  const c = {
+    ini, anio, corre, prep, delAnio, desde: `desde el ${fdate(ini)}`,
+    kmPrep: suma(prep, r => r.km), kmAnio: suma(delAnio, r => r.km),
+    minPrep: suma(prep, r => r.min),
+    latidos: suma(prep.filter(r => r.min && r.fc), r => r.min * r.fc),
+    larga: prep.slice().sort((a, b) => b.km - a.km)[0] || null,
+    caliente: conTemp.slice().sort((a, b) => b.temp - a.temp)[0] || null,
+    fresca: conTemp.slice().sort((a, b) => a.temp - b.temp)[0] || null,
+    nTemp: conTemp.length,
+    horaMed: hOrd.length ? hOrd[Math.floor(hOrd.length / 2)] : null, horas,
+    tarde: horas.filter(m => m >= 18 * 60).length, temprano: hOrd[0] ?? null, tardia: hOrd[hOrd.length - 1] ?? null,
+    diaFav: porDia.indexOf(Math.max(...porDia)), porDia,
+    semTop, mejor145,
+    pasos: suma(act, a => a.pasos), diasAct: act.filter(a => a.pasos).length,
+    pasosTop: act.filter(a => a.pasos).sort((a, b) => b.pasos - a.pasos)[0] || null,
+    kcal: suma(act, a => a.kj) / 4.184,
+    sueno: suma(recP, r => r.sueno), nochesLarga: recP.filter(r => r.sueno).sort((a, b) => b.sueno - a.sueno)[0] || null,
+    nocheCorta: recP.filter(r => r.sueno).sort((a, b) => a.sueno - b.sueno)[0] || null,
+    nNoches: recP.filter(r => r.sueno).length,
+    fcMin: recP.filter(r => r.fc).sort((a, b) => a.fc - b.fc)[0] || null,
+    kgPrep: Object.entries(vol).filter(([d]) => d >= ini).reduce((a, [, v]) => a + v, 0),
+    kgAnio: Object.entries(vol).filter(([d]) => d.startsWith(anio)).reduce((a, [, v]) => a + v, 0),
+    gymPrep: gymDias.filter(d => d >= ini).length, gymAnio: gymDias.filter(d => d.startsWith(anio)).length,
+    domTotal: dom ? dom.puntos.filter(p => p.date.startsWith(anio)).reduce((a, p) => a + (p.v || 0), 0) : null,
+    repeticiones,
+    diasPlan: Math.max(1, haceDias(ini, CORTE)),
+  };
+  c.novedades = novedades(c);
+  datosCuriosos._c = c;
+  return c;
+}
+const horaTxt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const miles = n => fmt.format(Math.round(n / 1000));
+
+/* Novedades: se recorren los datos en orden y se anota cada vez que algo cruza un umbral (una
+   parada de la ruta, una cifra redonda, un récord desde el inicio). Las más recientes van arriba
+   y la última alimenta el «dato del día» de Hoy mientras sea fresca. */
+function novedades(c){
+  const ev = [];
+  let acc = 0;
+  let maxLarga = 0, maxSem = 0, maxPasos = 0, maxTemp = null;
+  const semKm = {};
+  c.prep.forEach(r => {
+    const antes = acc; acc += r.km;
+    if (RUTA) RUTA.paradas.forEach(([n, km]) => { if (km > 0 && antes < km && acc >= km)
+      ev.push({f: r.date, t: 'ruta', txt: `Con la salida del ${fdate(r.date)} llegas a <b>${esc(n)}</b> en ${esc(RUTA.nombre)} (km ${km}).`}); });
+    for (const hito of [50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 800, 1000]) if (antes < hito && acc >= hito)
+      ev.push({f: r.date, t: 'km', txt: `<b>${hito} km</b> corridos desde que empezó la preparación.`});
+    if (r.km > maxLarga){ if (maxLarga > 0) ev.push({f: r.date, t: 'larga', txt: `Tu salida más larga ${c.desde}: <b>${fmt2.format(r.km)} km</b>.`}); maxLarga = r.km; }
+    if (r.temp != null && (maxTemp == null || r.temp > maxTemp)){
+      if (maxTemp != null) ev.push({f: r.date, t: 'calor', txt: `La salida más calurosa hasta ahora: <b>${fmt.format(r.temp)} °C</b>.`}); maxTemp = r.temp; }
+    const d = new Date(r.date + 'T12:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    const l = iso(d); semKm[l] = (semKm[l] || 0) + r.km;
+  });
+  // semanas cerradas: el récord se anota el domingo de la semana
+  Object.entries(semKm).sort((a, b) => a[0] < b[0] ? -1 : 1).forEach(([l, km]) => {
+    const dom = iso(new Date(d2t(l) + 6 * 86400000));
+    if (dom > CORTE) return;
+    if (km > maxSem){ if (maxSem > 0) ev.push({f: dom, t: 'semana', txt: `Semana récord ${c.desde}: <b>${fmt.format(km)} km</b> (la del ${fdate(l)}).`}); maxSem = km; }
+  });
+  (DATA.actividad || []).filter(a => a.date >= c.ini && a.pasos).forEach(a => {
+    if (a.pasos > maxPasos){ if (maxPasos > 0) ev.push({f: a.date, t: 'pasos', txt: `Día récord de pasos ${c.desde}: <b>${fmt.format(a.pasos)}</b>.`}); maxPasos = a.pasos; }
+  });
+  let kg = 0;
+  Object.entries(DATA.volumen_gym || {}).filter(([d]) => d >= c.ini).sort((a, b) => a[0] < b[0] ? -1 : 1).forEach(([d, v]) => {
+    const antes = kg; kg += v;
+    for (let t = 10000; t <= 500000; t += 10000) if (antes < t && kg >= t)
+      ev.push({f: d, t: 'gym', txt: `<b>${t / 1000} toneladas</b> movidas en el gym ${c.desde}.`});
+  });
+  return ev.sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : 0);
+}
+
+// la carretera: dos corredores sobre la ruta (desde el inicio del plan y en todo el año)
+function rutaChart(container, cfg){
+  responsive(container, rutaChart, cfg);
+  container.innerHTML = '';
+  const W = Math.max(300, Math.min(1100, container.clientWidth || 800));
+  const movil = W < 520;
+  const H = 112, padL = 10, padR = 16, yRoad = 60;
+  const fin = RUTA.paradas[RUTA.paradas.length - 1][0];
+  const sv = svg('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `Km corridos llevados a ${RUTA.nombre}: ${fmt.format(cfg.kmPrep)} km ${cfg.desde} y ${fmt.format(cfg.kmAnio)} en ${cfg.anio}, de ${RUTA.km} hasta ${fin}`});
+  container.appendChild(sv);
+  const X = km => padL + Math.min(km, RUTA.km) / RUTA.km * (W - padL - padR);
+  sv.appendChild(svg('rect', {x: padL, y: yRoad - 7, width: W - padL - padR, height: 14, rx: 7, fill: 'var(--card2)', stroke: 'var(--hairline2)'}));
+  sv.appendChild(svg('line', {x1: padL + 6, x2: W - padR - 6, y1: yRoad, y2: yRoad, stroke: 'var(--axis)', 'stroke-width': 1.2, 'stroke-dasharray': '7 6'}));
+  sv.appendChild(svg('rect', {x: padL, y: yRoad - 7, width: X(cfg.kmAnio) - padL, height: 14, rx: 7, style: 'fill:color-mix(in srgb, var(--run) 28%, transparent)'}));
+  sv.appendChild(svg('rect', {x: padL, y: yRoad - 7, width: X(cfg.kmPrep) - padL, height: 14, rx: 7, fill: 'var(--run)'}));
+  let k = 0, v = 0;
+  RUTA.paradas.forEach(([n, km]) => {
+    const x = X(km);
+    sv.appendChild(svg('line', {x1: x, x2: x, y1: yRoad - 10, y2: yRoad + 10, stroke: 'var(--axis)', 'stroke-width': 1}));
+    if (!RUTA.visibles.has(n)) return;
+    // en el móvil no caben todas: una de cada dos, salvo la salida y la meta
+    const extremo = km === RUTA.paradas[0][1] || km === RUTA.km;
+    if (movil && v++ % 2 === 1 && !extremo) return;
+    const arriba = k++ % 2 === 0;
+    const anchor = km === RUTA.paradas[0][1] ? 'start' : km === RUTA.km ? 'end' : 'middle';
+    const tx = svg('text', {x, y: arriba ? yRoad - 16 : yRoad + 25, 'text-anchor': anchor, fill: 'var(--ink2)', 'font-size': 10.5, 'font-weight': n === fin ? 700 : 400});
+    tx.textContent = n; sv.appendChild(tx);
+    const tk = svg('text', {x, y: arriba ? yRoad - 28 : yRoad + 37, 'text-anchor': anchor, fill: 'var(--muted)', 'font-size': 9.5});
+    tk.textContent = `${km} km`; sv.appendChild(tk);
+  });
+  [[cfg.kmAnio, `en ${cfg.anio}`, 'color-mix(in srgb, var(--run) 55%, var(--card))'], [cfg.kmPrep, cfg.desde, 'var(--run)']].forEach(([km, l, col], i) => {
+    const x = X(km);
+    sv.appendChild(svg('circle', {cx: x, cy: yRoad, r: 7.5, fill: col, stroke: 'var(--card)', 'stroke-width': 2.5}));
+    const tx = svg('text', {x: Math.min(W - padR, Math.max(padL, x)), y: i ? 12 : H - 2, 'text-anchor': x > W * 0.85 ? 'end' : x < W * 0.12 ? 'start' : 'middle', fill: 'var(--ink)', 'font-size': 11, 'font-weight': 700});
+    tx.textContent = `${fmt.format(km)} km ${l}`; sv.appendChild(tx);
+  });
+}
+
+// un dato: cifra grande, qué es, y con qué se compara
+const dato = (v, l, cmp) => `<div class="dato"><div class="dv">${v}</div><div class="dl">${l}</div>${cmp ? `<div class="dc">${cmp}</div>` : ''}</div>`;
+
+function renderCuriosos(){
+  const c = datosCuriosos();
+  $('#curLead').innerHTML = `Se recalculan solos con cada entreno y cada dato que llega de Apple Health. Cuentan desde el ${fdate(c.ini)} (${PM ? 'cuando empezó el plan de carrera' : 'el primer dato'}) hasta el ${fdate(CORTE)}.`;
+
+  // lo último
+  const nov = c.novedades.slice(0, 4);
+  $('#novedades').innerHTML = nov.length ? nov.map(n => {
+    const h = haceDias(n.f, HOY_ISO);
+    return `<div class="novedad${h <= 2 ? ' fresca' : ''}"><span class="nf">${h <= 0 ? 'hoy' : h === 1 ? 'ayer' : fdate(n.f)}</span><span class="nt">${n.txt}</span></div>`;
+  }).join('') : '<p class="caveat">Aún no hay novedades: aparecen solas cuando algo cruza un umbral.</p>';
+
+  // la carretera
+  if (!RUTA) $('#rutaCard').style.display = 'none';
+  else {
+    const dP = rutaDonde(c.kmPrep), dA = rutaDonde(c.kmAnio);
+    $('#rutaNota').textContent = `los km corridos, llevados a ${RUTA.nombre}`;
+    rutaChart($('#rutaChart'), {kmPrep: c.kmPrep, kmAnio: c.kmAnio, anio: c.anio, desde: c.desde});
+    $('#rutaTxt').innerHTML =
+      `Si cada km que corres fuera un km de ${esc(RUTA.nombre)}, ${c.desde} ya habrías dejado atrás <b>${esc(dP.pasado[0])}</b>` +
+      (dP.sig ? ` y te faltarían <b>${fmt.format(dP.sig[1] - c.kmPrep)} km</b> para ${esc(dP.sig[0])}` : '') + '. ' +
+      `Con todo lo de ${c.anio} irías por <b>${esc(dA.pasado[0])}</b>` + (dA.sig ? `, camino de ${esc(dA.sig[0])}` : ': ruta completada') + '. ' +
+      (RUTA.nota ? `<span class="fact">${esc(RUTA.nota)}</span>` : '');
+  }
+
+  const hh = Math.floor(c.minPrep / 60), mm = Math.round(c.minPrep % 60);
+  const kmPico = PM ? Math.max(0, ...PM.fases.map(f => (f.km_semana || [0, 0])[1] || 0)) : 0;
+  $('#curCorrer').innerHTML = [
+    dato(fmt.format(c.kmPrep) + '<small> km</small>', `corridos ${c.desde}, en ${c.prep.length} salidas`, `${fmt.format(c.kmPrep / 21.0975)} medias maratón a trozos`),
+    dato(fmt.format(c.kmAnio) + '<small> km</small>', `en ${c.anio}`, `${fmt.format(c.kmAnio / 42.195)} maratones · ${fmt.format(c.kmAnio / 21.0975)} medias`),
+    dato(`${hh}<small> h</small> ${mm}<small> min</small>`, `corriendo ${c.desde}`, `como ${fmt.format(c.minPrep / 90)} partidos de fútbol seguidos`),
+    dato(miles(c.latidos) + '<small> mil</small>', 'latidos mientras corrías', 'pulso medio × minutos, salida a salida'),
+    c.larga ? dato(fmt2.format(c.larga.km) + '<small> km</small>', `la más larga ${c.desde} (${fdate(c.larga.date)})`, PM ? `la carrera pide ${fmt.format(PM.carrera.km)}` : '') : '',
+    c.semTop ? dato(fmt.format(c.semTop[1]) + '<small> km</small>', `tu mejor semana (la del ${fdate(c.semTop[0])})`, kmPico ? `en su pico, el plan pide ${kmPico} km/semana` : '') : '',
+    c.horaMed != null ? dato(horaTxt(c.horaMed), 'tu hora habitual de salir', `${c.tarde} de ${c.horas.length} salidas por la tarde · la más temprana, ${horaTxt(c.temprano)}; la más tardía, ${horaTxt(c.tardia)}`) : '',
+    c.porDia[c.diaFav] ? dato(`<span class="dv-txt">${DIAS_SEM[c.diaFav]}</span>`, 'el día que más corres', `${c.porDia[c.diaFav]} de ${c.prep.length} salidas`) : '',
+    c.caliente ? dato(fmt.format(c.caliente.temp) + '<small> °C</small>', `la salida más calurosa (${fdate(c.caliente.date)})`,
+      c.fresca && c.fresca !== c.caliente ? `la más fresca: ${fmt.format(c.fresca.temp)} °C · temperatura del sitio donde corriste` : 'temperatura del sitio donde corriste') : '',
+    c.mejor145 ? dato(ritmoTxt(c.mejor145.v) + '<small>/km</small>', `tu mejor rodaje a ${FC_REF} pulsaciones (${fdate(c.mejor145.r.date)})`, 'el número que la base tiene que ir bajando') : '',
+    DATA.zapatilla ? dato(fmt.format(DATA.zapatilla.km) + '<small> km</small>', `en las ${esc(DATA.zapatilla.modelo)}`, `${Math.round(DATA.zapatilla.km / DATA.zapatilla.aviso_km * 100)} % de su vida útil (~${DATA.zapatilla.aviso_km} km)`) : '',
+  ].join('');
+
+  $('#curGym').innerHTML = [
+    dato(fmt.format(c.kgPrep / 1000) + '<small> t</small>', `movidas en el gym ${c.desde}`, `≈ ${fmt.format(c.kgPrep / 1300)} coches utilitarios (aprox.)`),
+    dato(fmt.format(Math.round(c.kgAnio / 1000)) + '<small> t</small>', `movidas en ${c.anio}`, `≈ ${fmt.format(c.kgAnio / 6000)} elefantes africanos (aprox.)`),
+    dato(c.gymPrep, `sesiones de gym ${c.desde}`, `${c.gymAnio} en ${c.anio}`),
+    c.domTotal ? dato(fmt.format(c.domTotal), `dominadas en ${c.anio}`, `≈ ${fmt.format(c.domTotal / 8)} series de 8`) : '',
+    c.repeticiones && c.repeticiones[1] ? dato(`<span class="dv-txt">${esc(c.repeticiones[0])}</span>`, `el ejercicio que más repites ${c.desde}`, `${c.repeticiones[1]} sesiones`) : '',
+    dato(S.racha, 'días seguidos entrenando: tu récord', 'contando gym y running'),
+    dato(S.prs_csv, 'récords en el muro', PM ? 'con un plan de carrera el gym defiende, no persigue' : 'cada uno, una marca batida y apuntada'),
+  ].join('');
+
+  $('#curCuerpo').innerHTML = [
+    c.sueno ? dato(fmt.format(Math.round(c.sueno)) + '<small> h</small>', `dormidas ${c.desde} (${c.nNoches} noches)`, `${fmt.format(c.sueno / 24)} días enteros · media ${fmt2.format(c.sueno / c.nNoches)} h`) : '',
+    c.nochesLarga ? dato(fmt2.format(c.nochesLarga.sueno) + '<small> h</small>', `tu noche más larga (${fdate(c.nochesLarga.date)})`, c.nocheCorta ? `la más corta: ${fmt2.format(c.nocheCorta.sueno)} h (${fdate(c.nocheCorta.date)})` : '') : '',
+    c.fcMin ? dato(fmt.format(c.fcMin.fc) + '<small> lpm</small>', `tu pulso en reposo más bajo (${fdate(c.fcMin.date)})`, `media de 14 días: ${fmt.format(DATA.gate.fc_media14 || 0)} lpm`) : '',
+  ].join('');
+
+  $('#curAndar').innerHTML = [
+    c.pasos ? dato(miles(c.pasos) + '<small> mil</small>', `pasos ${c.desde}`, `≈ ${fmt.format(Math.round(c.pasos * 0.75 / 1000))} km andando (paso de ~75 cm, aprox.)`) : '',
+    c.pasosTop ? dato(fmt.format(c.pasosTop.pasos), `tu día con más pasos (${fdate(c.pasosTop.date)})`, `media: ${fmt.format(Math.round(c.pasos / Math.max(1, c.diasAct)))} al día`) : '',
+    c.kcal ? dato(fmt.format(Math.round(c.kcal)) + '<small> kcal</small>', `de energía activa ${c.desde}`, `≈ ${fmt.format(Math.round(c.kcal / 850))} pizzas margarita (aprox.)`) : '',
+  ].join('');
+}
+
+// Hoy: la novedad más reciente si es de los últimos 2 días; si no, un dato distinto cada día
+function renderDatoDia(){
+  const c = datosCuriosos();
+  const fresca = c.novedades.find(n => haceDias(n.f, HOY_ISO) <= 2);
+  let k = 'Dato del día', txt;
+  if (fresca){ k = 'Novedad'; txt = fresca.txt; }
+  else {
+    const dP = RUTA ? rutaDonde(c.kmPrep) : null;
+    const opciones = [
+      dP ? `Desde el ${fdate(c.ini)} llevas <b>${fmt.format(c.kmPrep)} km</b>: por ${esc(RUTA.nombre)} ya habrías pasado ${esc(dP.pasado[0])}.` : null,
+      `Tu corazón ha latido unas <b>${miles(c.latidos)} mil veces</b> corriendo ${c.desde}.`,
+      PM ? `Llevas <b>${fmt.format(c.kmPrep / PM.carrera.km)} veces</b> la distancia de la carrera, a trozos, ${c.desde}. La del ${fdate(PM.carrera.fecha)}, de una tacada.` : null,
+      c.horaMed != null ? `Sueles salir a correr a las <b>${horaTxt(c.horaMed)}</b>: ${c.tarde} de tus ${c.horas.length} salidas fueron por la tarde.` : null,
+      `Desde el ${fdate(c.ini)} has movido <b>${fmt.format(c.kgPrep / 1000)} toneladas</b> en el gym: unos ${fmt.format(c.kgPrep / 1300)} coches.`,
+      c.pasos ? `Desde el ${fdate(c.ini)} has dado <b>${miles(c.pasos)} mil pasos</b>: unos ${fmt.format(Math.round(c.pasos * 0.75 / 1000))} km andando.` : null,
+      c.sueno ? `Desde el ${fdate(c.ini)} has dormido <b>${fmt.format(Math.round(c.sueno))} horas</b>: ${fmt.format(c.sueno / 24)} días enteros.` : null,
+      `Has pasado <b>${Math.floor(c.minPrep / 60)} h ${Math.round(c.minPrep % 60)} min</b> corriendo desde el ${fdate(c.ini)}.`,
+    ].filter(Boolean);
+    txt = opciones[Math.floor(d2t(HOY_ISO) / 86400000) % opciones.length];
+  }
+  $('#datoDia').innerHTML = `<span class="dd-k">${k}</span><span class="dd-t">${txt}</span><a href="#curiosos" class="dd-a">todos los datos →</a>`;
+}
+
+/* ---------- ENTRENO ---------- */
+const EXCLUDE = new Set(['Core', 'Otros']);
+const exNames = Object.keys(DATA.ejercicios).filter(n => !EXCLUDE.has(n) && DATA.ejercicios[n].puntos.length >= 3);
+const GORDER = ['pierna', 'empuje', 'tirón'];
+const GLABEL = {pierna: 'Pierna', empuje: 'Empuje', 'tirón': 'Tirón'};
+let currentEx = 'Sentadilla (barra)';
+let currentGrupo = 'pierna';
+let exRangeDays = 90;
+const FEATURED = ['Sentadilla (barra)', 'Prensa', 'Peso muerto', 'Press inclinado mancuernas',
+  'Jalón al pecho (polea)', 'Dominadas', 'Press francés', 'Remo cable sentado'];
+
+function exTip(p, unidad){
+  const raw = p.raw && p.raw.length ? p.raw.join(' / ') + (p.unit && p.unit !== 'bw' ? ' ' + p.unit : '') : '';
+  return `<b>${fmt2.format(p.v)}</b> ${esc(unidad)}${p.pr_comp || p.pr_texto ? ' · <b>PR</b>' : ''}` +
+    (p.sets ? `<br>${esc(p.sets)}` : '') + (raw ? `<br><span style="opacity:.8">${esc(raw)}</span>` : '') +
+    (p.note ? `<br><span style="opacity:.8">${esc(p.note)}</span>` : '') +
+    `<div class="tt-date">${fdate(p.date)}</div>`;
+}
+
+function renderGrupoSeg(){
+  const host = $('#grupoSeg'); host.innerHTML = '';
+  GORDER.forEach(gr => {
+    const b = el('button', {type: 'button', class: gr === currentGrupo ? 'active' : '', 'aria-pressed': gr === currentGrupo}, GLABEL[gr]);
+    b.addEventListener('click', () => { currentGrupo = gr; renderGrupoSeg(); renderExSelect(); });
+    host.appendChild(b);
+  });
+}
+function renderExSelect(){
+  const sel = $('#exSelect'); sel.innerHTML = '';
+  const names = exNames.filter(n => DATA.ejercicios[n].grupo === currentGrupo)
+    .sort((a, b) => DATA.ejercicios[b].puntos.length - DATA.ejercicios[a].puntos.length);
+  if (!names.length){ sel.innerHTML = '<option>sin ejercicios</option>'; $('#chartEx').innerHTML = '<p class="caveat">Sin ejercicios con serie suficiente en este grupo.</p>'; return; }
+  if (!names.includes(currentEx)) currentEx = names[0];
+  names.forEach(n => {
+    const o = el('option', {value: n}, esc(n) + ` (${DATA.ejercicios[n].puntos.length})`);
+    if (n === currentEx) o.selected = true;
+    sel.appendChild(o);
+  });
+  renderExChart();
+}
+$('#exSelect').addEventListener('change', ev => { currentEx = ev.target.value; renderExChart(); });
+
+function renderExRange(){
+  const host = $('#exRange'); host.innerHTML = '';
+  [[90, '3 meses'], [null, 'Todo']].forEach(([d, l]) => {
+    const b = el('button', {type: 'button', class: d === exRangeDays ? 'active' : '', 'aria-pressed': d === exRangeDays}, l);
+    b.addEventListener('click', () => { exRangeDays = d; renderExRange(); renderExChart(); });
+    host.appendChild(b);
+  });
+}
+
+function renderExChart(){
+  const e = DATA.ejercicios[currentEx];
+  $('#exTitle').textContent = currentEx;
+  $('#exUnit').textContent = e.unidad;
+  const pts = e.puntos;
+  const best = Math.max(...pts.map(p => p.v));
+  const bestP = pts.find(p => p.v === best);
+  const last = pts[pts.length - 1];
+  let trend;
+  if (last.v >= best) trend = '<span class="pill ok"><span class="dot"></span>en máximos</span>';
+  else {
+    const pct = (1 - last.v / best) * 100;
+    const dias = haceDias(bestP.date, last.date);
+    trend = `<span class="pill ${pct > 10 && dias > 42 ? 'warn' : 'info'}"><span class="dot"></span>a ${fmt.format(pct)} % del mejor</span>`;
+  }
+  $('#exMeta').innerHTML =
+    `<span>Última: <b>${fmt2.format(last.v)}</b> (${fdate(last.date)})</span>` +
+    `<span>Mejor: <b>${fmt2.format(best)}</b> (${fdate(bestP.date)})</span>` +
+    `<span>${pts.length} sesiones</span><span>${trend}</span>`;
+  lineChart($('#chartEx'), {
+    h: 300, aria: 'Progresión de ' + currentEx, rangeDays: exRangeDays,
+    x0: DATA.periodo.desde, x1: CORTE,
+    series: [{
+      name: currentEx, color: 'var(--s-blue)', area: true,
+      points: pts.map(p => ({x: p.date, y: p.v, pr: p.pr_comp || p.pr_texto, tip: exTip(p, e.unidad)})),
+      endFmt: v => fmt2.format(v),
+    }],
+  });
+  // avisos de lectura por ejercicio: van con los alias de build_data.py (un alias que junta dos
+  // variantes tiene que decirlo aquí)
+  $('#exCaveat').innerHTML = ({
+    'Jalón al pecho (polea)': 'Incluye los días apuntados como «remo polea alta»: es la misma polea.',
+  })[currentEx] || (exRangeDays && PM ? 'Con un plan de carrera el gym es de mantenimiento (RPE 7-8, sin fallo): estar algo por debajo del máximo es lo previsto; lo que avisaría es una caída sostenida.' : '');
+  buildTable($('#exTable'),
+    [{h: 'Fecha', k: 'f'}, {h: 'Series', k: 's'}, {h: 'Pesos apuntados', k: 'r'}, {h: e.unidad || 'valor', k: 'v', num: 1}, {h: 'PR', k: 'p'}],
+    pts.map(p => ({f: fdateY(p.date), s: esc(p.sets || '—'), r: p.raw && p.raw.length ? esc(p.raw.join(' / ') + (p.unit ? ' ' + p.unit : '')) : '—',
+                   v: fmt2.format(p.v), p: (p.pr_comp || p.pr_texto) ? '★' : ''})));
+  document.querySelectorAll('.sm-card').forEach(c => { const on = c.dataset.ex === currentEx; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on); });
+}
+
+function renderSmallMultiples(){
+  const host = $('#smGrid'); host.innerHTML = '';
+  for (const name of FEATURED){
+    const e = DATA.ejercicios[name]; if (!e) continue;
+    const pts = e.puntos;
+    const best = Math.max(...pts.map(p => p.v));
+    const last = pts[pts.length - 1].v;
+    const card = el('button', {class: 'sm-card', type: 'button', 'data-ex': name});
+    card.appendChild(el('h4', null, esc(name)));
+    const pct = Math.round(last / best * 100);
+    // en dominadas (repeticiones totales) el % mide volumen, no carga: 3×8 contra un día de 4×9+
+    const badge = e.modo === 'reps' ? '<span class="pct">reps</span>' : `<span class="pct ${pct >= 90 ? 'ok' : 'baja'}">${pct} %</span>`;
+    card.appendChild(el('div', {class: 'best'}, `${fmt2.format(last)} <small>últ. · mejor ${fmt2.format(best)}</small>${badge}`));
+    const sp = svg('svg', {class: 'spark'});
+    card.appendChild(sp);
+    host.appendChild(card);
+    sparkline(sp, pts.map(p => ({x: p.date, y: p.v})), 'var(--s-blue)');
+    card.addEventListener('click', () => {
+      currentGrupo = e.grupo; currentEx = name;
+      renderGrupoSeg(); renderExSelect();
+      $('#chartEx').scrollIntoView({behavior: 'smooth', block: 'center'});
+    });
+  }
+}
+
+function renderPRs(){
+  const dspMarca = m => /^\d+(\.\d+)?$/.test(m) ? m.replace('.', ',') : m;
+  const plateColor = v => {
+    const n = parseFloat(v);
+    if (isNaN(n)) return 'var(--plate-green)';
+    if (n >= 100) return 'var(--plate-red)';
+    if (n >= 60) return 'var(--plate-blue)';
+    if (n >= 30) return 'var(--plate-yellow)';
+    return 'var(--plate-green)';
+  };
+  const all = [...DATA.prs.map(p => ({...p}))];
+  DATA.prs_sin_registrar.forEach(p => all.push({date: p.date, ejercicio: p.ejercicio, marca: String(p.valor),
+    unidad: p.unidad, nota: `bate el ${fmt2.format(p.previo_csv)} del CSV — sin registrar`, missing: true}));
+  all.sort((a, b) => a.date < b.date ? 1 : -1); // reciente primero
+  if (!all.length){
+    $('#prSummary').textContent = 'Aún no hay récords en data/prs.csv';
+    $('#prCinta').innerHTML = ''; $('#prWall').innerHTML = '';
+    return;
+  }
+  const ultimo = all[0];
+  const porMes = {};
+  all.forEach(p => { const m = p.date.slice(0, 7); (porMes[m] = porMes[m] || []).push(p); });
+  const meses = Object.keys(porMes).sort().reverse();
+  const mejorMes = meses.map(m => [m, porMes[m].length]).sort((a, b) => b[1] - a[1])[0];
+  $('#prSummary').textContent = `Ver los ${DATA.prs.length} récords · el último, ${ultimo.ejercicio} (${fdateY(ultimo.date)})`;
+  $('#prCinta').innerHTML =
+    `<span><b>${DATA.prs.length}</b> PRs en el muro</span>` +
+    `<span>último: <b>${esc(ultimo.ejercicio)} ${esc(dspMarca(ultimo.marca))}</b> · ${haceTxt(haceDias(ultimo.date, HOY_ISO))}</span>` +
+    `<span>mejor mes: <b>${MES[+mejorMes[0].slice(5) - 1]} (${mejorMes[1]})</b></span>` +
+    (DATA.prs_sin_registrar.length ? `<span class="pill warn"><span class="dot"></span>${DATA.prs_sin_registrar.length} sin registrar en prs.csv</span>` : '');
+  const host = $('#prWall'); host.innerHTML = '';
+  meses.forEach((m, mi) => {
+    const [y, mm] = m.split('-');
+    const det = el('details', {class: 'mes'});
+    if (mi === 0) det.open = true;
+    det.appendChild(el('summary', null, `${MES[+mm - 1]} ${y} <span style="color:var(--muted); font-weight:600">· ${porMes[m].length} PR${porMes[m].length > 1 ? 's' : ''}</span>`));
+    porMes[m].forEach(p => {
+      const row = el('div', {class: 'prrow'});
+      const plate = el('div', {class: 'mini-plate'});
+      plate.style.background = `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${plateColor(p.marca)} 82%, #fff), ${plateColor(p.marca)} 60%)`;
+      row.appendChild(plate);
+      row.appendChild(el('div', {class: 'pr-name'}, `<div class="nn">${esc(p.ejercicio)}</div><div class="tt">${p.missing ? '<span class="pill warn" style="padding:1px 8px"><span class="dot"></span>sin registrar</span> ' : ''}${esc(p.nota || '')}</div>`));
+      row.appendChild(el('div', {class: 'pr-val'}, esc(dspMarca(p.marca)) + ' ' + esc(p.unidad)));
+      row.appendChild(el('div', {class: 'pr-when'}, fdateY(p.date)));
+      det.appendChild(row);
+    });
+    host.appendChild(det);
+  });
+}
+
+let runMode = 'semana';
+function renderRunMode(){
+  const host = $('#runMode'); host.innerHTML = '';
+  [['semana', 'Por semana'], ['salidas', 'Salidas']].forEach(([k, l]) => {
+    const b = el('button', {type: 'button', class: k === runMode ? 'active' : '', 'aria-pressed': k === runMode}, l);
+    b.addEventListener('click', () => { runMode = k; renderRunMode(); renderRunChart(); });
+    host.appendChild(b);
+  });
+}
+function renderRunChart(){
+  const withKm = DATA.runs.filter(r => r.km);
+  if (runMode === 'semana'){
+    $('#runLegend').innerHTML = '';
+    const kmSem = DATA.weeks.map(w => {
+      const lun = w.monday;
+      const dom = iso(new Date(d2t(lun) + 6 * 86400000));
+      const km = withKm.filter(r => r.date >= lun && r.date <= dom).reduce((a, r) => a + r.km, 0);
+      return {monday: lun, km: Math.round(km * 100) / 100, encurso: enCurso(lun)};
+    });
+    const faseEn = lun => PM ? PM.fases.find(f => f.s <= domingoDe(lun) && lun <= f.e_plan) : null;
+    const semPlan = lun => PM ? PM.semanas.find(w => w.lunes === lun) : null;
+    // un salto solo avisa si deja la semana por encima del suelo de su fase: volver de un viaje
+    // (10 → 15 km) no es pasarse, es volver
+    const salto = lun => { const w = semPlan(lun), f = faseEn(lun);
+      return w && w.fase !== 'habito' && w.salto_pct != null && w.salto_pct > 10 && f && w.km > f.km_semana[0] ? w.salto_pct : null; };
+    $('#runSub').innerHTML = 'Franja verde = volumen orientativo de la fase (Base: 15-30 km). ' +
+      '<span style="color:var(--serious)">▼</span> = semana que subió más de un 10 % sobre la última normal: la regla del plan es no pasar de ahí.';
+    weekBars($('#chartRuns'), {rows: kmSem, key: 'km', target: null, color: 'var(--s-green)', unidad: 'km', aria: 'Kilómetros de running por semana',
+      band: r => { const f = faseEn(r.monday); return f ? f.km_semana : null; },
+      flag: r => { const s = salto(r.monday); return s != null ? `+${s} %` : null; },
+      extraTip: r => { const f = faseEn(r.monday), s = salto(r.monday), w = semPlan(r.monday);
+        return (w ? `<br>${esc(semanaTxt(w))}${tipoSemanaTxt(w) ? ' · ' + esc(tipoSemanaTxt(w)) : ''}` : '') +
+          (f ? `<br>fase ${esc(f.corto)}: ${f.km_semana[0]}-${f.km_semana[1]} km/sem` : '') +
+          (s != null ? `<br><b>+${s} %</b> sobre la última semana normal` : ''); }});
+  } else {
+    const TIPO = [
+      {k: 'rodaje', label: 'Rodaje / zona 2', color: 'var(--s-green)'},
+      {k: 'larga', label: 'Tirada larga', color: 'var(--s-blue)'},
+      {k: 'calidad', label: 'Series / calidad', color: 'var(--s-orange)'},
+    ];
+    const tipoOf = r => { const s = ((r.tipo || '') + ' ' + (r.name || '')).toLowerCase();
+      return /larga/.test(s) ? 'larga' : /interval|sprint|threshold|tempo|serie|umbral|test/.test(s) ? 'calidad' : 'rodaje'; };
+    $('#runSub').textContent = 'Cada punto, una salida. Toca uno para ver ritmo y pulso.';
+    $('#runLegend').innerHTML = TIPO.map(t => `<span class="li"><span class="sw" style="background:${t.color}; border-radius:50%"></span>${t.label}</span>`).join('');
+    lineChart($('#chartRuns'), {
+      h: 260, aria: 'Salidas de running por distancia', x0: DATA.periodo.desde, x1: CORTE, y0: 0,
+      series: TIPO.map(t => ({
+        name: t.label, color: t.color, dotsOnly: true, r: 5, endLabel: false,
+        points: withKm.filter(r => tipoOf(r) === t.k).map(r => ({
+          x: r.date, y: r.km, pr: r.km >= 8,
+          tip: `<b>${fmt2.format(r.km)} km</b> · ${esc(r.name)}` +
+               (r.ritmo ? `<br>ritmo ${esc(r.ritmo)}/km` : '') + (r.fc ? ` · FC ${r.fc}` : '') + `<div class="tt-date">${fdate(r.date)}</div>`,
+        })),
+      })),
+    });
+  }
+}
+
+function renderEntreno(){
+  renderSmallMultiples();
+  renderGrupoSeg(); renderExRange(); renderExSelect();
+  renderPRs();
+  renderRunMode(); renderRunChart();
+  renderLadder(); renderEficiencia();
+  const withKm = DATA.runs.filter(r => r.km);
+  const testSig = PM ? PM.hitos.find(h => h.tipo === 'test' && h.fecha >= HOY_ISO) : null;
+  const test10 = DATA.prs.filter(p => /10k test/i.test(p.ejercicio)).slice(-1)[0];
+  const kmMax = withKm.length ? Math.max(...withKm.map(r => r.km)) : 0;
+  const prDist = withKm.find(r => r.km === kmMax);
+  $('#runTiles').innerHTML = [
+    {l: 'Km registrados', v: fmt.format(S.km) + '<small> km</small>', c: S.running + ' salidas'},
+    {l: 'Salida más larga', v: fmt2.format(kmMax) + '<small> km</small>', c: prDist ? fdate(prDist.date) : ''},
+    ...(DATA.zapatilla ? [{l: 'Zapatilla de entreno', v: fmt.format(DATA.zapatilla.km) + '<small> km</small>',
+      c: `${esc(DATA.zapatilla.modelo)} desde ${fdate(DATA.zapatilla.desde)} · 2º par hacia ${DATA.zapatilla.aviso_km}`}] : []),
+    test10 ? {l: 'Último test 10K', v: esc(test10.marca), c: fdate(test10.date) + (testSig ? ` · el siguiente, ${fdate(testSig.fecha)}` : '')}
+      : testSig ? {l: testSig.corto + ' · 10K', v: `${diasHasta(testSig.fecha)}<small> días</small>`, c: `${fdate(testSig.fecha)} · ${esc(testSig.detalle || '')}`} : null,
+  ].filter(Boolean).map(t => `<div class="vital"><div class="label">${t.l}</div><div class="value">${t.v}</div><div class="ctx">${t.c}</div></div>`).join('');
+  buildTable($('#runTable'),
+    [{h: 'Fecha', k: 'f'}, {h: 'Tipo', k: 't'}, {h: 'Km', k: 'k', num: 1}, {h: 'Ritmo', k: 'r', num: 1}, {h: 'FC media', k: 'c', num: 1}],
+    DATA.runs.map(r => ({f: fdateY(r.date), t: esc(r.name), k: r.km != null ? fmt2.format(r.km) : null, r: r.ritmo ? esc(r.ritmo) : null, c: r.fc || null})));
+}
+
+/* ---------- CUERPO ---------- */
+// Peso: por defecto, el tramo de la curva guía, proyectada unas semanas hacia delante y con su
+// pasillo de ±margen; «Todo» enseña el histórico entero (con la bioimpedancia, si la hay).
+let pesoModo = 'plan';
+function guiaEn(fecha){
+  const P = (DATA.curva_peso && DATA.curva_peso.puntos) || [];
+  if (!P.length || fecha < P[0][0]) return null;
+  for (let i = 0; i + 1 < P.length; i++){
+    const [d0, k0] = P[i], [d1, k1] = P[i + 1];
+    if (d0 <= fecha && fecha <= d1) return k0 + (k1 - k0) * (d2t(fecha) - d2t(d0)) / (d2t(d1) - d2t(d0));
+  }
+  return P[P.length - 1][1];
+}
+function renderPeso(){
+  const host = $('#pesoRange'); host.innerHTML = '';
+  [['plan', 'Curva guía'], ['todo', 'Todo']].forEach(([k, l]) => {
+    const b = el('button', {type: 'button', class: k === pesoModo ? 'active' : '', 'aria-pressed': k === pesoModo}, l);
+    b.addEventListener('click', () => { pesoModo = k; renderPeso(); });
+    host.appendChild(b);
+  });
+  // bioimpedancia de consulta (fuente «nutricionista» en mediciones.csv): opcional
+  const noe = DATA.mediciones.filter(m => m.fuente === 'nutricionista' && m.peso_kg);
+  const bioTxt = 'Bioimpedancia' + (PROF ? ` (${esc(PROF)})` : '');
+  const mkTip = m => `<b>${fmt2.format(+m.peso_kg)} kg</b> · ${m.fuente}` +
+    (m.grasa_pct ? `<br>grasa ${fmt2.format(+m.grasa_pct)} % · músculo ${fmt2.format(+m.musculo_kg)} kg` : '') +
+    (m.visceral ? ` · visceral ${m.visceral}` : '') +
+    (guiaEn(m.fecha) != null && m.fuente === 'casa' ? `<br>guía ${fmt2.format(guiaEn(m.fecha))} · ${+m.peso_kg - guiaEn(m.fecha) > 0 ? '+' : ''}${fmt2.format(+m.peso_kg - guiaEn(m.fecha))} kg` : '') +
+    `<div class="tt-date">${fdate(m.fecha)}</div>`;
+  const cp = DATA.curva_peso, margen = cp ? cp.margen : 1.5;
+  const plan = pesoModo === 'plan' && cp;
+  const x0 = plan ? iso(new Date(d2t(cp.puntos[0][0]) - 3 * 86400000)) : DATA.periodo.desde;
+  const x1 = plan ? iso(new Date(d2t(CORTE) + 42 * 86400000)) : CORTE;
+  // la guía, muestreada cada semana entre su inicio y el borde derecho del gráfico
+  const gPts = [];
+  if (cp) for (let tt = d2t(cp.puntos[0][0]); tt <= d2t(x1); tt += 7 * 86400000){
+    const f = iso(new Date(tt)); gPts.push({x: f, y: guiaEn(f)});
+  }
+  if (cp && gPts.length && gPts[gPts.length - 1].x < x1) gPts.push({x: x1, y: guiaEn(x1)});
+  const casa = casaMed.filter(m => m.fecha >= x0);
+  $('#pesoSub').innerHTML = plan
+    ? `Discontinua = curva guía del plan (${fmt.format(cp.puntos[cp.puntos.length - 1][1])} kg el ${fdate(cp.puntos.find(p => p[1] === cp.puntos[cp.puntos.length - 1][1])[0])}); franja = ±${fmt.format(margen)} kg de margen. Fuera de la franja 3 semanas seguidas → se revisa el plan de comida${PROF ? ' con ' + esc(PROF) : ''}.` +
+      (cp.estado && cp.estado.texto ? ` <b>Ahora:</b> ${esc(cp.estado.texto)}.` : '')
+    : 'Todo el histórico.' + (noe.length ? ` Báscula de casa y ${bioTxt.toLowerCase()} son dos curvas a propósito: no se comparan entre sí.` : '');
+  $('#pesoLegend').innerHTML =
+    `<span class="li"><span class="sw" style="background:var(--s-blue)"></span>Báscula de casa (KPI)</span>` +
+    (noe.some(m => m.fecha >= x0) ? `<span class="li"><span class="sw" style="background:var(--s-green)"></span>${bioTxt}</span>` : '') +
+    (cp ? `<span class="li"><span class="sw" style="background:var(--muted)"></span>Curva guía (discontinua)</span>` : '');
+  lineChart($('#chartPeso'), {
+    h: 280, aria: 'Peso corporal' + (plan ? ' contra la curva guía del plan' : ' por fuente'), x0, x1,
+    bands: plan && gPts.length > 1 ? [{color: 'color-mix(in srgb, var(--muted) 13%, transparent)',
+      points: gPts.map(p => ({x: p.x, lo: p.y - margen, hi: p.y + margen}))}] : [],
+    series: [
+      {name: 'casa', color: 'var(--s-blue)', points: casa.map(m => ({x: m.fecha, y: +m.peso_kg, tip: mkTip(m)})), endFmt: v => fmt2.format(v) + ' kg'},
+      {name: 'bioimpedancia', color: 'var(--s-green)', endLabel: false, points: noe.filter(m => m.fecha >= x0).map(m => ({x: m.fecha, y: +m.peso_kg, tip: mkTip(m)}))},
+      ...(gPts.length > 1 ? [{name: 'curva guía', color: 'var(--muted)', dash: '6 5', width: 1.6, dots: false, endLabel: false,
+        points: gPts.filter(p => p.x >= x0).map(p => ({x: p.x, y: p.y, tip: `<b>curva guía</b> · ${fmt2.format(p.y)} kg<div class="tt-date">${fdate(p.x)}</div>`}))}] : []),
+    ],
+  });
+}
+function renderCuerpo(){
+  renderPeso();
+  buildTable($('#pesoTable'),
+    [{h: 'Fecha', k: 'f'}, {h: 'Fuente', k: 'src'}, {h: 'Peso (kg)', k: 'p', num: 1}, {h: 'Grasa %', k: 'g', num: 1}, {h: 'Músculo (kg)', k: 'm', num: 1}, {h: 'Visceral', k: 'v', num: 1}],
+    DATA.mediciones.map(m => ({f: fdateY(m.fecha), src: m.fuente, p: m.peso_kg ? fmt2.format(+m.peso_kg) : null,
+      g: m.grasa_pct ? fmt2.format(+m.grasa_pct) : null, m: m.musculo_kg ? fmt2.format(+m.musculo_kg) : null, v: m.visceral || null})));
+  const cvE = DATA.curva_peso && DATA.curva_peso.estado;
+  const A_ = DATA.auditoria || {};
+  $('#junioAnalysis').innerHTML = `
+    <p>Hasta la carrera manda la <b>curva guía</b> del plan (${cvE ? esc(cvE.veredicto.toLowerCase()) + ': ' + esc(cvE.texto) : 'sin veredicto'}).</p>
+    <p><b>Los KPIs, por orden:</b> 1) cintura (${A_.cintura_ultima ? `último dato: ${fdate(A_.cintura_ultima)}` : '⚠ sin datos'}) · 2) peso del viernes contra la curva guía ·
+    3) fotos mensuales · 4) rendimiento · 5) recuperación. El % de grasa de una bioimpedancia es contexto, no KPI.</p>`;
+
+  const fcPts = rec.filter(r => r.fc != null);
+  const fc7 = rec.filter(r => r.fc7 != null);
+  lineChart($('#chartFC'), {
+    h: 230, aria: 'Frecuencia cardiaca en reposo',
+    series: [
+      {name: 'FC', color: 'var(--s-blue)', dotsOnly: true, r: 3.5, endLabel: false,
+       points: fcPts.map(r => ({x: r.date, y: r.fc, tip: `<b>${fmt.format(r.fc)} lpm</b><div class="tt-date">${fdate(r.date)}</div>`}))},
+      {name: 'media 7d', color: 'var(--s-blue)', dots: false, width: 2.5,
+       points: fc7.map(r => ({x: r.date, y: r.fc7, tip: `<b>${fmt2.format(r.fc7)} lpm</b> media 7d<div class="tt-date">${fdate(r.date)}</div>`})),
+       endFmt: v => fmt.format(v)},
+    ],
+  });
+  const snPts = rec.filter(r => r.sueno != null);
+  const sn7 = rec.filter(r => r.sueno7 != null);
+  lineChart($('#chartSueno'), {
+    h: 230, aria: 'Horas de sueño', y0: 0,
+    // el umbral es personal (baseline 30 d − 0,75, suelo 6): se pinta el de hoy, no un 6 fijo
+    targetLines: [{y: DATA.gate.sueno_umbral || 6, label: 'umbral gate ' + fmt2.format(DATA.gate.sueno_umbral || 6) + ' h'}],
+    series: [
+      {name: 'sueño', color: 'var(--s-magenta)', dotsOnly: true, r: 3.5, endLabel: false,
+       points: snPts.map(r => ({x: r.date, y: r.sueno, tip: `<b>${fmt2.format(r.sueno)} h</b>${r.conflicto ? ' · <span style="opacity:.8">dos valores ese día; se muestra el mayor</span>' : ''}<div class="tt-date">${fdate(r.date)}</div>`}))},
+      {name: 'media 7d', color: 'var(--s-magenta)', dots: false, width: 2.5,
+       points: sn7.map(r => ({x: r.date, y: r.sueno7, tip: `<b>${fmt2.format(r.sueno7)} h</b> media 7d<div class="tt-date">${fdate(r.date)}</div>`})),
+       endFmt: v => fmt2.format(v)},
+    ],
+  });
+  buildTable($('#recuTable'),
+    [{h: 'Fecha', k: 'f'}, {h: 'FC reposo', k: 'c', num: 1}, {h: 'Sueño (h)', k: 's', num: 1}],
+    rec.map(r => ({f: fdateY(r.date), c: r.fc != null ? fmt.format(r.fc) : null, s: r.sueno != null ? fmt2.format(r.sueno) + (r.conflicto ? ' ⚠' : '') : null})));
+
+  renderCintura(); renderEnergia();
+  $('#injSummary').textContent = `Historial completo (${DATA.molestias.length} entradas)`;
+  const host = $('#injList'); host.innerHTML = '';
+  DATA.molestias.forEach(m => {
+    const row = el('div', {class: 'inj'});
+    row.appendChild(el('div', {class: 'when'}, fdateY(m.date)));
+    row.appendChild(el('div', {class: 'what'}, esc(m.texto)));
+    host.appendChild(row);
+  });
+}
+
+/* ---------- REGISTRO ---------- */
+function renderRegistro(){
+  // calendario
+  const KINDCOL = SESCOL, cat = catSesion;   // compartidos: el mismo entreno, el mismo color en todo el panel
+  $('#calLegend').innerHTML = [
+    ['var(--upper)', 'Upper'], ['var(--lower)', 'Lower'], ['var(--run)', 'Running'], ['var(--otro)', 'Otro'],
+  ].map(([c, l]) => `<span class="li"><span class="sw" style="background:${c}"></span>${l}</span>`).join('') +
+  `<span class="li"><span class="sw" style="background:var(--card2); border:1.5px solid var(--hairline2)"></span>sin registro</span>`;
+  const host = $('#cal'); host.innerHTML = '';
+  const tipCard = host.closest('.card'); tipCard.style.position = 'relative';
+  const tip = makeTip(tipCard);
+  const cal = el('div', {class: 'cal-wrap'});
+  const daysCol = el('div', {class: 'cal-days'});
+  DIA.forEach(d => daysCol.appendChild(el('div', null, d)));
+  const monthsRow = el('div', {class: 'cal-months'});
+  const grid = el('div', {class: 'cal', 'aria-hidden': 'true'});
+  let col = null, lastMonth = -1;
+  // la rejilla empieza el lunes de la semana del primer dato
+  const cur = new Date(DATA.periodo.desde + 'T12:00:00');
+  cur.setDate(cur.getDate() - (cur.getDay() + 6) % 7);
+  const end = new Date(CORTE + 'T12:00:00');
+  const colMonths = [];
+  while (cur <= end){
+    const dow = (cur.getDay() + 6) % 7;
+    if (dow === 0){ col = el('div', {class: 'cal-col'}); grid.appendChild(col); colMonths.push(cur.getMonth()); }
+    const dISO = iso(cur);
+    const sess = DATA.calendar[dISO];
+    const cell = el('div', {class: 'cal-cell' + (sess ? ' has' : ' off')});
+    if (sess){
+      const cats = [...new Set(sess.map(cat))];
+      // clase para el caso normal (robusto en cualquier WebView); el degradado del día mixto
+      // sí necesita estilo inline, pero con los colores ya resueltos, no con var()
+      if (cats.length === 1) cell.classList.add('c-' + cats[0]);
+      else {
+        const cs = getComputedStyle(document.documentElement);
+        const col = c => cs.getPropertyValue(KINDCOL[c].slice(4, -1)).trim() || KINDCOL[c];
+        cell.style.background = `linear-gradient(135deg, ${col(cats[0])} 50%, ${col(cats[1])} 50%)`;
+      }
+      const label = sess.map(s => s.name === 'desconocido' ? (s.kind === 'gym' ? 'Gym' : s.kind) : s.name).join(' + ');
+      cell.setAttribute('title', fdate(dISO) + ' · ' + label);
+      const showTip = ev => {
+        const r = tipCard.getBoundingClientRect();
+        tip.show(`<b>${esc(label)}</b><div class="tt-date">${fdate(dISO)}</div>`, ev.clientX - r.left, ev.clientY - r.top);
+      };
+      cell.addEventListener('pointermove', showTip);
+      cell.addEventListener('pointerdown', showTip);
+      cell.addEventListener('pointerleave', () => tip.hide());
+    }
+    col.appendChild(cell);
+    cur.setDate(cur.getDate() + 1);
+  }
+  colMonths.forEach(m => {
+    // el ancho lo pone el CSS (.cal-ml), NO aquí: puesto inline ganaba a la regla de móvil
+    // y la fila de meses dejaba de cuadrar con la rejilla
+    const c = el('div', {class: 'cal-ml'});
+    if (m !== lastMonth){ c.textContent = MES[m]; lastMonth = m; }
+    monthsRow.appendChild(c);
+  });
+  const right = el('div');
+  right.appendChild(monthsRow); right.appendChild(grid);
+  cal.appendChild(daysCol); cal.appendChild(right);
+  host.appendChild(cal);
+  ajustarCalendario();
+  $('#calNote').textContent = `${fdate(DATA.periodo.desde)} – ${fdate(CORTE)} · toca una celda para ver la sesión`;
+  const conFiable = S.fiable_desde && S.fiable_desde > DATA.periodo.desde;
+  $('#calCaveat').innerHTML = `${DATA.gaps.length} huecos de registro (${DATA.gap_days} días sin diario)` +
+    (conFiable ? ` — desde el ${fdate(S.fiable_desde)} el registro se da por completo.` : '. Un hueco del registro no es necesariamente un día sin entrenar.');
+  const rows = [];
+  Object.keys(DATA.calendar).sort().forEach(d => DATA.calendar[d].forEach(s => rows.push({f: fdateY(d), k: s.kind, n: esc(s.name)})));
+  buildTable($('#calTable'), [{h: 'Fecha', k: 'f'}, {h: 'Tipo', k: 'k'}, {h: 'Sesión', k: 'n'}], rows);
+
+  // diana de cada semana (la calcula build_data desde la fase del plan o config.json: 3+3, 2+4…)
+  const wk = DATA.weeks.map(w => ({...w, encurso: enCurso(w.monday)}));
+  const dianaDe = (w, i) => { const m = /^(\d+)\+(\d+)$/.exec(w.diana || ''); return m ? +m[i] : null; };
+  weekBars($('#chartGym'), {rows: wk, key: 'gym', target: w => dianaDe(w, 1), color: 'var(--s-blue)', unidad: 'sesiones', aria: 'Sesiones de gimnasio por semana'});
+  weekBars($('#chartRun'), {rows: wk, key: 'run', target: w => dianaDe(w, 2), color: 'var(--s-green)', unidad: 'salidas', aria: 'Salidas de running por semana'});
+  const juzgables = DATA.weeks.filter(w => !w.ausencia && !w.en_curso && w.monday >= S.fiable_desde);
+  const okG = juzgables.filter(w => w.gym >= dianaDe(w, 1)).length, okR = juzgables.filter(w => w.run >= dianaDe(w, 2)).length;
+  // La diana que se enseña arriba es la del tramo con registro FIABLE (config.json →
+  // historial.fiable_desde) y sin semanas de viaje. Un ratio sobre todo el histórico mezclaría
+  // meses de registro incompleto: castigaría un fallo de registro como si fuera de entreno.
+  const nAus = S.semanas_ausencia || 0;
+  $('#complianceSummary').innerHTML =
+    `<span class="bignum">${S.semanas_ok_fiable}<small style="font-size:16px; color:var(--ink2)"> / ${S.semanas_total_fiable} semanas con la diana completa (la de cada semana)</small></span><br>` +
+    `<span class="fact">${conFiable ? `desde el ${fdate(S.fiable_desde)}, que es cuando el registro empezó a ser fiable. ` : 'desde el primer dato. '}` +
+    `La semana en curso no cuenta hasta que termina${nAus ? `, y ${nAus === 1 ? 'la semana de viaje no se juzga' : `las ${nAus} semanas de viaje no se juzgan`}` : ''}.</span><br><br>` +
+    (conFiable ? `Contando todo el histórico son <b>${S.semanas_ok}</b> de ${S.semanas_total}, pero ese número arrastra los meses de registro incompleto. ` : '') +
+    `De ${juzgables.length} semanas en casa: <b>${okG}</b> llegaron a la diana de gimnasio y <b>${okR}</b> a la de running.`;
+  buildTable($('#weekTable'),
+    [{h: 'Semana (lunes)', k: 'w'}, {h: 'Gym', k: 'g', num: 1}, {h: 'Running', k: 'r', num: 1}, {h: 'Otro', k: 'o', num: 1}, {h: 'Diana', k: 'ok'}],
+    DATA.weeks.map(w => ({w: fdateY(w.monday), g: w.gym, r: w.run, o: w.otro,
+      ok: w.ausencia ? `<span class="pill info"><span class="dot"></span>${esc(w.ausencia)}</span>`
+        : w.en_curso ? '<span class="fact">en curso</span>'
+        : w.ok ? '✓' : ''})));
+
+  // fases + historia
+  const band = $('#phaseBand'); band.innerHTML = '';
+  const historia = band.closest('.sec');
+  if (!DATA.fases.length){ historia.style.display = 'none'; return; }
+  const total = d2t(CORTE) - d2t(DATA.fases[0].s) + 86400000;
+  DATA.fases.forEach(f => {
+    const wpct = (d2t(f.e) - d2t(f.s) + 86400000) / total * 100;
+    const actual = f.e >= CORTE;
+    const seg = el('div', {class: 'phase-seg ' + f.tone, style: `flex:0 0 ${wpct}%` + (actual ? ';outline:1.5px solid var(--accent);outline-offset:-1.5px' : ''),
+      title: f.label + ' · ' + fdate(f.s) + ' – ' + fdate(f.e), 'aria-label': f.label + ', del ' + fdate(f.s) + ' al ' + fdate(f.e)});
+    if (wpct >= 9){
+      seg.appendChild(el('div', {class: 'pl'}, esc(f.label)));
+      seg.appendChild(el('div', {class: 'pd'}, fdate(f.s) + ' – ' + fdate(f.e)));
+    } else {
+      seg.appendChild(el('div', {class: 'pl', style: 'font-size:10px'}, esc(f.corto || '')));
+    }
+    band.appendChild(seg);
+  });
+  // la leyenda solo lleva los tonos que aparecen (tone: trabajo | descarga | reset | off)
+  const TONOS = {trabajo: ['color-mix(in srgb, var(--accent) 14%, var(--card))', 'bloques de trabajo'],
+    descarga: ['color-mix(in srgb, var(--s-aqua) 16%, var(--card))', 'descarga'],
+    reset: ['color-mix(in srgb, var(--s-yellow) 18%, var(--card))', 'vuelta a empezar'],
+    off: ['var(--card2)', 'previsto y no ejecutado']};
+  const tonos = [...new Set(DATA.fases.map(f => f.tone))].filter(t => TONOS[t]);
+  $('#phaseLegend').innerHTML = [...tonos.map(t => TONOS[t]),
+    ['transparent; outline:1.5px solid var(--accent); outline-offset:-1.5px', 'bloque actual'],
+  ].map(([c, l]) => `<span class="li"><span class="sw" style="background:${c}; border:1.5px solid var(--hairline2)"></span>${l}</span>`).join('');
+  // la historia sale de las fases (plan_carrera.json → fases_previas + las del plan): escrita a mano
+  // se quedaría en «… – hoy» meses después
+  const story = [[fdate(DATA.periodo.desde), 'Primer dato registrado.']];
+  DATA.fases.forEach(f => {
+    const enCursoF = f.e >= CORTE;
+    story.push([`${fdate(f.s)} – ${enCursoF ? 'hoy' : fdate(f.e)}`, f.label + (f.detalle ? '. ' + f.detalle : '')]);
+  });
+  const sc = $('#story'); sc.innerHTML = '';
+  story.forEach(([w, t]) => {
+    const it = el('div', {class: 'story-item'});
+    it.appendChild(el('div', {class: 'when'}, w));
+    it.appendChild(el('div', {class: 'wt'}, t));
+    sc.appendChild(it);
+  });
+
+}
+
+/* ---------- BOT ---------- */
+function renderBot(){
+  const A = DATA.auditoria || {};
+  $('#nDiarios').textContent = S.dias_con_diario;
+  // veredicto y hallazgos salen de skills/auditoria-datos (DATA.hallazgos). Antes eran texto del
+  // 24-jul que seguía afirmando «el KPI nº 1 sin un dato» y «dormir > apretar» semanas después.
+  const H = DATA.hallazgos;
+  const nCrit = H ? H.filter(h => h.sev === 'crit').length : 0;
+  const nWarn = H ? H.filter(h => h.sev === 'warn').length : 0;
+  $('#auditVerdict').innerHTML = `
+    <p class="fact" style="margin:0 0 6px">Números recalculados con cada regeneración · última: ${A.recalculado ? fdate(A.recalculado) : fdate(CORTE)}</p>
+    <h3 style="margin-bottom:6px">${!H ? 'Auditoría no disponible en esta regeneración'
+      : !H.length ? '<span style="color:var(--good-text)">Sin hallazgos abiertos</span> en los datos del bot'
+      : `${H.length} hallazgo${H.length === 1 ? '' : 's'} abierto${H.length === 1 ? '' : 's'}` + (nCrit ? ` · <span style="color:var(--crit)">${nCrit} crítico${nCrit === 1 ? '' : 's'}</span>` : '') + (nWarn ? ` · ${nWarn} aviso${nWarn === 1 ? '' : 's'}` : '')}</h3>
+    <p style="font-size:14px; color:var(--ink2); margin:0; max-width:75ch">Lo revisa <code>skills/auditoria-datos</code>: PRs contra las series, pesaje de los viernes en casa, cintura,
+    duplicados y FC en recuperación, estado de los crons y frescura del panel. Cada hallazgo lleva su antigüedad; a los 21 días pasa a bloqueante.</p>`;
+  // el hallazgo sobre los crons se deriva de su estado real: antes afirmaba "los 9 están vivos"
+  // mientras fitness-plan-semanal no se había ejecutado nunca
+  const cs = DATA.crons;
+  const cronFinding = !cs
+    ? {sev: 'info', tag: 'Sin verificar', t: 'No se pudo comprobar el estado de los crons',
+       p: 'El gateway de OpenClaw no respondió al generar el panel, así que esta vez nadie ha mirado si siguen vivos.', fix: 'Reintentar: <code>openclaw cron list</code>.'}
+    : (() => {
+        const nunca = cs.filter(c => c.activo && c.estado === 'nunca');
+        const malos = cs.filter(c => c.activo && c.estado && c.estado !== 'ok' && c.estado !== 'nunca');
+        const off = cs.filter(c => !c.activo);
+        const sinAg = cs.filter(c => !c.agente);
+        const problemas = nunca.length + malos.length + off.length;
+        if (!problemas) return {sev: 'ok', tag: 'Bien', t: `Los ${cs.length} crons están vivos y en verde`,
+          p: `Última ejecución correcta en todos. ${sinAg.length ? `Matiz: ${sinAg.length} sin agente fijado (${sinAg.map(c => `<code>${esc(c.nombre)}</code>`).join(', ')}), se resuelven por bindings.` : ''}`, fix: null};
+        return {sev: nunca.length ? 'crit' : 'warn', tag: nunca.length ? 'Crítico' : 'Aviso',
+          t: `${problemas} de ${cs.length} crons no están donde deberían`,
+          p: [nunca.length ? `<b>Nunca ejecutados:</b> ${nunca.map(c => `<code>${esc(c.nombre)}</code> (${esc(c.cuando)})`).join(', ')}.` : '',
+              malos.length ? `<b>Última ejecución con fallo:</b> ${malos.map(c => `<code>${esc(c.nombre)}</code> → ${esc(c.estado)}`).join(', ')}.` : '',
+              off.length ? `<b>Deshabilitados:</b> ${off.map(c => `<code>${esc(c.nombre)}</code>`).join(', ')}.` : '',
+              sinAg.length ? `Además, ${sinAg.length} sin agente fijado: ${sinAg.map(c => `<code>${esc(c.nombre)}</code>`).join(', ')}.` : ''].filter(Boolean).join(' '),
+          fix: 'Un cron que no se ha ejecutado nunca no está probado: lanzarlo a mano antes de confiar en él.'};
+      })();
+  const TAG = {crit: 'Crítico', warn: 'Aviso', info: 'Mejorable'};
+  const F = (H || []).filter(h => !h.id.startsWith('cron-') && h.id !== 'crons-sin-verificar').map(h => ({
+    sev: h.sev, tag: TAG[h.sev] || h.sev, t: esc(h.titulo),
+    p: `${esc(h.detalle)} <b>Cuesta:</b> ${esc(h.coste)}. <span class="fact">${h.dias_abierto ? `Abierto desde hace ${h.dias_abierto} días` : 'Detectado hoy'}${h.escalado === 'bloqueante' ? ' · bloqueante' : h.escalado === 'insistir' ? ' · insistir' : ''}.</span>`,
+    fix: esc(h.arreglo)}));
+  F.push(cronFinding);
+  $('#findings').innerHTML = F.map((f, i) => `
+    <details class="acc ${f.sev}" ${f.sev === 'crit' ? 'open' : ''}>
+      <summary><span class="sev">${f.tag}</span><h3>${f.t}</h3></summary>
+      <div class="body"><p style="margin-top:0">${f.p}</p>${f.fix ? `<div class="f-fix"><b>Arreglo propuesto:</b> ${f.fix}</div>` : ''}</div>
+    </details>`).join('');
+  // estado consultado en vivo al gateway en cada regeneración (DATA.crons), no una copia a mano
+  const crons = DATA.crons;
+  if (!crons){
+    $('#cronTable').innerHTML = '<p class="caveat" style="margin:0">No se pudo consultar el gateway de OpenClaw al generar el panel, así que aquí no se enseña nada: preferible un hueco que una foto vieja.</p>';
+  } else {
+    const pill = c => !c.activo ? '<span class="pill"><span class="dot" style="background:var(--muted)"></span>deshabilitado</span>'
+      : c.estado === 'nunca' ? '<span class="pill crit"><span class="dot"></span>nunca ejecutado</span>'
+      : c.estado === 'ok' ? '<span class="pill ok"><span class="dot"></span>activo</span>'
+      : `<span class="pill crit"><span class="dot"></span>${esc(c.estado)}</span>`;
+    buildTable($('#cronTable'),
+      [{h: 'Cron', k: 'n'}, {h: 'Cuándo', k: 'h'}, {h: 'Qué hace', k: 'q'}, {h: 'Estado', k: 'e'}, {h: 'Última ejecución', k: 'u'}],
+      crons.map(c => ({n: `<code>${esc(c.nombre)}</code>`, h: esc(c.cuando), q: esc(c.que), e: pill(c),
+        u: c.ultima ? `${fdate(c.ultima.slice(0, 10))} ${c.ultima.slice(11)}` + (c.agente ? '' : ' · <span style="color:var(--warn)">sin agente fijado</span>') : '—'})));
+  }
+}
+
+const RENDER = {hoy: renderHoy, entreno: renderEntreno, cuerpo: renderCuerpo, curiosos: renderCuriosos, registro: renderRegistro, bot: renderBot};
+
+// El sello de build permite saber de un vistazo si lo que se está mirando es la copia recién
+// generada o una cacheada por el navegador. Sin esto no hay forma de distinguirlas.
+$('#footerInfo').innerHTML = `<b>${esc(PANEL_CFG.titulo || document.title)}</b> · datos hasta el ${fdate(CORTE)} de ${CORTE.slice(0, 4)} · fuentes: diarios del bot, CSVs y crons de OpenClaw · los huecos del diario son huecos del registro, no días sin entrenar.`
+  + `<div class="fact" style="margin-top:6px">Panel generado el <b>${esc(DATA.build || DATA.generado)}</b>. Si esta fecha no es de hoy, estás viendo una copia en caché: recarga forzando.</div>`;
+
+showView((location.hash || '#hoy').slice(1));
+</script>
