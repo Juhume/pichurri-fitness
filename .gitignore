@@ -1,0 +1,26 @@
+# Datos personales y memoria del agente: nunca al repo
+/config.json
+/USER.md
+/MEMORY.md
+/DREAMS.md
+/memory/
+/data/
+/media/
+
+# Salidas del panel (llevan datos reales) y blobs
+/panel/data.json
+/panel/extract_*.json
+/panel/panel.html
+/panel/fonts_b64.json
+/panel/regen.log
+
+# Planes personales en PDF y copias de seguridad
+*.pdf
+*.bak*
+
+# Estado local de herramientas
+/.openclaw/
+/.pi/
+__pycache__/
+*.pyc
+.DS_Store

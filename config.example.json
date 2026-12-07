@@ -1,0 +1,74 @@
+{
+  "_leeme": "Valores por defecto. No edites este fichero: crea config.json solo con las claves que quieras cambiar (se funden encima, sección a sección). Cada clave está explicada en la tabla «Configuration» del README.",
+
+  "panel": {
+    "titulo": "Cuaderno de entreno",
+    "titulo_corto": "Entreno",
+    "subtitulo": "Pichurri Fitness"
+  },
+
+  "historial": {
+    "_leeme": "Fechas YYYY-MM-DD. null = se calcula sola: el inicio es el primer dato que haya y el registro se da por fiable desde el inicio.",
+    "inicio": null,
+    "fiable_desde": null
+  },
+
+  "objetivo_semanal": {
+    "_leeme": "Diana semanal cuando no hay plan de carrera o fuera de sus fases (dentro de una fase manda su campo «diana» en data/plan_carrera.json).",
+    "gym": 3,
+    "running": 3
+  },
+
+  "running": {
+    "_leeme": "Pulsaciones (lpm). Son valores de ejemplo: ajústalos a tus zonas.",
+    "zona_facil": [130, 148],
+    "tope_facil": 150,
+    "fc_referencia": 145,
+    "rango_rodajes_faciles": [125, 152]
+  },
+
+  "pesaje": {
+    "_leeme": "La fuente «casa» de data/mediciones.csv es la báscula de casa. Aquí, otras fuentes que son esa MISMA báscula (p. ej. su app): solo se usan los días sin dato «casa».",
+    "fuentes_respaldo": []
+  },
+
+  "composicion": {
+    "objetivo_grasa_pct": null
+  },
+
+  "nutricion": {
+    "_leeme": "Con quién se revisa el plan de comida cuando el peso se sale de la curva guía, p. ej. «tu nutricionista». null = no hay profesional: el veredicto dice «revisa el plan de comida».",
+    "profesional": null
+  },
+
+  "crons": {
+    "_leeme": "El panel y la auditoría solo vigilan los crons cuyo nombre empieza por este prefijo (más el del parque, si está configurado).",
+    "prefijo": "fitness"
+  },
+
+  "parque": {
+    "_leeme": "Integración opcional: un cron que avisa si el parque donde corres está cerrado (ver docs/integraciones.md). nombre null = desactivada.",
+    "nombre": null,
+    "cron": "parque-vigilancia",
+    "api_alertas": null
+  },
+
+  "ruta_curiosos": {
+    "_leeme": "La carretera de la vista «Curiosos»: los km corridos llevados a una ruta. Pon la tuya; km aproximados desde la salida.",
+    "nombre": "el Camino de Santiago francés",
+    "paradas": [
+      ["Saint-Jean-Pied-de-Port", 0], ["Roncesvalles", 25], ["Pamplona", 68], ["Estella", 114],
+      ["Logroño", 160], ["Nájera", 188], ["Burgos", 280], ["Frómista", 345], ["Sahagún", 400],
+      ["León", 460], ["Astorga", 510], ["Ponferrada", 565], ["O Cebreiro", 620], ["Sarria", 665],
+      ["Santiago de Compostela", 780]
+    ],
+    "visibles": ["Saint-Jean-Pied-de-Port", "Pamplona", "Logroño", "Burgos", "León", "Ponferrada", "Sarria", "Santiago de Compostela"],
+    "nota": "Distancias a pie, aproximadas."
+  },
+
+  "correcciones": {
+    "_leeme": "Arreglos puntuales de registros antiguos mal apuntados, sin tocar los diarios. reclasificar: [{\"fecha\": \"YYYY-MM-DD\", \"ejercicio\": \"<canónico>\", \"a\": \"<canónico>\"}]. unidades: [{\"fecha\": \"YYYY-MM-DD\", \"ejercicio\": \"<canónico>\", \"unidad\": \"kg|kg/lado|kg/mano|bw\"}].",
+    "reclasificar": [],
+    "unidades": []
+  }
+}
